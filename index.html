@@ -71,7 +71,7 @@ div.juego{border:3px dashed #9A93AE;color:#6B6485;align-items:center;font-size:1
   <input type="file" id="gFile" accept="image/*" style="display:none" onchange="gSubir(this)">
   <div class="barra"><button class="sec" onclick="$('gFile').click()">Subir foto</button><button class="sec" onclick="gTam(1.15)">+</button><button class="sec" onclick="gTam(.87)">−</button><button class="sec" onclick="gContorno()">Contorno</button><button class="sec" onclick="gQuitar()">Quitar</button></div></div>
  <button id="gEnviar" onclick="gMandar()">Enviar</button><div class="lista" id="album"></div>
- <button class="link" onclick="ir(gJefe?'jefe':'sala')">Volver</button></section>
+ <button class="link" onclick="gSalir()">Volver</button></section>
 
 <section id="jefe">
  <div class="aviso" id="avisoJefe"></div>
@@ -80,11 +80,11 @@ div.juego{border:3px dashed #9A93AE;color:#6B6485;align-items:center;font-size:1
  <div class="v" id="vGartic"><button class="link" onclick="pestana('vJuegos')">Volver a juegos</button><h2>Teléfono dibujado</h2>
   <label>Segundos por turno<input id="gSeg" type="number" min="20" max="600" value="90"></label>
   <label class="check"><input type="checkbox" id="gYo" checked> Yo también juego</label>
-  <button onclick="gEmpezar()">Empezar partida</button><button class="sec" onclick="gIr()">Ver partida</button><button class="sec" onclick="gTerminar()">Terminar partida</button></div>
+  <button class="sec" onclick="gProbar()">Probar yo solo</button><button onclick="gEmpezar()">Empezar partida</button><button class="sec" onclick="gIr()">Ver partida</button><button class="sec" onclick="gTerminar()">Terminar partida</button></div>
  <div class="v" id="vImpostor"><button class="link" onclick="pestana('vJuegos')">Volver a juegos</button><h2>Impostor</h2>
   <div class="carta" id="cartaJefe" onclick="ver()">Sin ronda</div>
   <label class="check"><input type="checkbox" id="juego"> Yo también juego</label>
-  <button onclick="lanzar()">Empezar ronda</button><button class="sec" onclick="terminar()">Terminar ronda</button>
+  <button class="sec" onclick="probarImpostor()">Probar yo solo</button><button onclick="lanzar()">Empezar ronda</button><button class="sec" onclick="terminar()">Terminar ronda</button>
   <h3 id="tn">Nombres</h3>
   <input id="palabra" maxlength="30" placeholder="Nombre nuevo"><button class="sec" onclick="anadir()">Añadir nombre</button>
   <div class="lista" id="palabras"></div></div>
@@ -209,7 +209,7 @@ else{
 }
 
 // Teléfono dibujado
-var G=null,gCad={},gJefe=false,gRefs=[],gT=null,gClave='',gEnviado=false,gMover=false,borra=false,fotos=[],sel=null,toque=null;
+var G=null,gReal=null,gPru=[],gCad={},gJefe=false,gRefs=[],gT=null,gClave='',gEnviado=false,gMover=false,borra=false,fotos=[],sel=null,toque=null;
 var cv=$('lienzo'),cx=cv.getContext('2d'),capa=document.createElement('canvas'),tx=capa.getContext('2d');capa.width=capa.height=360;
 function pinta(){cx.fillStyle='#fff';cx.fillRect(0,0,360,360);fotos.forEach(function(f){cx.drawImage(f.ver,f.x,f.y,f.w,f.h)});cx.drawImage(capa,0,0)}
 function punto(e){var r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*360/cv.clientWidth,y:(e.clientY-r.top)*360/cv.clientHeight}}
@@ -243,8 +243,8 @@ function gPintar(){
  ['gReloj','gPista','gVer','gTexto','gPinta','gEnviar'].forEach(function(k){ver1(k,false)});
  if(r>=N){$('gTit').textContent='Resultados';album();return}
  if(i<0){$('gTit').textContent='Partida en marcha';return}
- var c=(i-r+N)%N,dibuja=r%2===1;gEnviado=false;$('gTit').textContent='Turno '+(r+1)+' de '+N;
- db.ref('gartic/cadenas/'+c).get().then(function(s){if(gClave!==clave)return;var v=s.val()||{},ant=v[r-1];
+ var c=G.prueba?0:(i-r+N)%N,dibuja=r%2===1;gEnviado=false;$('gTit').textContent='Turno '+(r+1)+' de '+N;
+ (G.prueba?Promise.resolve({val:function(){return gPru}}):db.ref('gartic/cadenas/'+c).get()).then(function(s){if(gClave!==clave)return;var v=s.val()||{},ant=v[r-1];
   if(v[r]){gEsperar();return}
   ver1('gReloj',true);ver1('gEnviar',true);$('gEnviar').disabled=false;$('gEnviar').textContent='Enviar';
   if(dibuja){ver1('gPista',true);$('gPista').textContent='Dibuja: '+(ant?ant.t:'lo que quieras');ver1('gPinta',true);fotos=[];sel=null;gBorrar();modoG(false)}
@@ -253,10 +253,11 @@ function gPintar(){
   var fin=Date.now()+G.seg*1000;function tic(){var q=Math.max(0,Math.ceil((fin-Date.now())/1000));$('gReloj').textContent='Quedan '+q+' s';if(!q){clearInterval(gT);gMandar()}}
   tic();gT=setInterval(tic,500)},sinG)}
 function gEsperar(){clearInterval(gT);['gReloj','gPista','gVer','gTexto','gPinta'].forEach(function(k){ver1(k,false)});ver1('gEnviar',true);$('gEnviar').disabled=true;$('gEnviar').textContent='Enviado, espera a los demás'}
-function gMandar(){if(gEnviado||!G)return;gEnviado=true;var N=G.orden.length,r=G.ronda,uid=auth.currentUser.uid,c=(G.orden.indexOf(uid)-r+N)%N;
+function gMandar(){if(gEnviado||!G)return;gEnviado=true;clearInterval(gT);var N=G.orden.length,r=G.ronda,uid=auth.currentUser.uid,c=(G.orden.indexOf(uid)-r+N)%N;
  var t=r%2?cv.toDataURL('image/jpeg',.6):($('gTexto').value.trim()||'(sin texto)');
+ if(G.prueba){gPru[r]={uid:uid,t:t};G.ronda++;gPintar();return}
  db.ref('gartic/cadenas/'+c+'/'+r).set({uid:uid,t:t}).then(gEsperar,function(e){gEnviado=false;sinG(e)})}
-function album(){db.ref('gartic/cadenas').get().then(function(s){var v=s.val()||{};$('album').textContent='';G.orden.forEach(function(x,c){
+function album(){(G.prueba?Promise.resolve({val:function(){return[gPru]}}):db.ref('gartic/cadenas').get()).then(function(s){var v=s.val()||{};$('album').textContent='';(G.prueba?[0]:G.orden).forEach(function(x,c){
  var h=document.createElement('h3');h.textContent='Historia '+(c+1);$('album').appendChild(h);
  for(var r=0;r<G.orden.length;r++){var e=v[c]&&v[c][r];if(!e)continue;var q=document.createElement('p');q.textContent=((G.nombres||{})[e.uid]||'Jugador')+':';
   var img=e.t.indexOf('data:image/')===0,m=document.createElement(img?'img':'div');if(img){m.src=e.t;m.className='dib'}else{m.textContent=e.t;m.className='fila'}
@@ -268,10 +269,15 @@ function gEmpezar(){var yo=auth.currentUser.uid,j=Object.keys(gente).filter(func
  j.sort(function(){return Math.random()-.5});var seg=Math.min(600,Math.max(20,+$('gSeg').value||90));
  db.ref('gartic').set({partida:{id:Date.now(),orden:j,nombres:j.reduce(function(o,id){o[id]=(gente[id]||{}).nombre||'Jugador';return o},{}),ronda:0,seg:seg}}).then(function(){if($('gYo').checked)gIr()},sinG)}
 function gTerminar(){db.ref('gartic').remove().catch(sinG)}
+function gProbar(){var u=auth.currentUser.uid,n={};n[u]='Tú';gPru=[];
+ G={prueba:true,id:'p'+Date.now(),orden:[u,u,u],nombres:n,ronda:0,seg:Math.min(600,Math.max(20,+$('gSeg').value||90))};gIr()}
+function gSalir(){if(G&&G.prueba){clearInterval(gT);G=gReal;gClave=''}ir(gJefe?'jefe':'sala')}
+function probarImpostor(){var w=palabras.length?palabras[Math.floor(Math.random()*palabras.length)].t:'Nombre de ejemplo';
+ carta={texto:Math.random()<.34?'IMPOSTOR':w};visible=false;mostrar()}
 // El móvil del jefe pasa de turno
 var gPaso=null,gPasoClave='';
 function siguiente(){if(G)db.ref('gartic/partida/ronda').set(G.ronda+1)}
-function control(){if(!gJefe||!G||G.ronda>=G.orden.length){clearTimeout(gPaso);gPasoClave='';return}
+function control(){if(!gJefe||!G||G.prueba||G.ronda>=G.orden.length){clearTimeout(gPaso);gPasoClave='';return}
  var clave=G.id+'-'+G.ronda,n=0;G.orden.forEach(function(x,c){if(gCad[c]&&gCad[c][G.ronda])n++});
  if(gPasoClave!==clave){clearTimeout(gPaso);gPasoClave=clave;gPaso=setTimeout(siguiente,(G.seg+8)*1000)}
  if(n===G.orden.length){clearTimeout(gPaso);siguiente()}}
@@ -280,7 +286,7 @@ if(auth)auth.onAuthStateChanged(function(u){gRefs.forEach(function(r){r.off()});
  var listo=false,ref=db.ref('usuarios/'+u.uid+'/estado');
  ref.on('value',function(s){if(s.val()!=='aceptado'||listo)return;listo=true;
   db.ref('jefe').get().then(function(j){gJefe=j.val()===u.uid;
-   gOir(db.ref('gartic/partida'),function(p){var antes=G;G=p.val();
+   gOir(db.ref('gartic/partida'),function(p){gReal=p.val();if(G&&G.prueba&&!(gReal&&gReal.orden.indexOf(u.uid)>=0))return;var antes=G;G=gReal;
     if(G&&G.orden.indexOf(u.uid)>=0&&(!antes||antes.id!==G.id))gIr();else if(actual==='gartic')gPintar();control()});
    if(gJefe)gOir(db.ref('gartic/cadenas'),function(c){gCad=c.val()||{};control()})})});gRefs.push(ref)});
 </script></body></html>
