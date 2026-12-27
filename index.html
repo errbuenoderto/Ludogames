@@ -1,39 +1,40 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>LudoGames</title>
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
 <style>
-:root{--noche:#08030F;--panel:#150826;--morado:#A020F0;--lila:#D9A8FF;--oro:#FFC93C;--texto:#C9BBDD}
+:root{--fondo:#FFF6E5;--tinta:#1F1A3D;--rojo:#EF4444;--azul:#2563EB;--verde:#16A34A;--amarillo:#FACC15}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{background:radial-gradient(circle at 50% 0,#3B0D6B 0,transparent 55%),var(--noche);background-attachment:fixed;color:#fff;font-family:Rubik,sans-serif;min-height:100vh}
-section{display:none;flex-direction:column;gap:14px;min-height:100vh;padding:56px 22px 28px;max-width:460px;margin:auto}
-section.on{display:flex}
-.logo{display:block;width:62%;max-width:230px;margin:4px auto 12px;border-radius:22%;box-shadow:0 0 0 2px var(--morado),0 0 28px var(--morado),0 0 80px #6A11CB}
-h2,h3{font-family:'Lilita One',sans-serif;font-weight:400;letter-spacing:.02em}
-h2{font-size:30px;text-shadow:0 0 8px var(--morado),0 0 22px var(--morado)}
-h3{font-size:20px;margin-top:12px;color:var(--lila);text-shadow:0 0 10px var(--morado)}
-p{color:var(--texto);line-height:1.45}.c{text-align:center}
-input{width:100%;padding:15px 18px;border-radius:14px;border:2px solid #5B21A6;background:var(--panel);color:#fff;font:17px Rubik,sans-serif;outline:none}
-input:focus{border-color:#E08BFF;box-shadow:0 0 16px var(--morado)}
-button{width:100%;padding:16px;border:2px solid #D680FF;border-radius:14px;font:400 19px 'Lilita One',sans-serif;letter-spacing:.03em;background:linear-gradient(#B02CFF,#7210C9);color:#fff;box-shadow:0 0 18px #A020F0AA}
-button:active{transform:scale(.97)}button:disabled{opacity:.5}
-button:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
-button.sec{background:var(--panel);border-color:#7B2FCB;box-shadow:none;color:var(--lila)}
-button.link{background:none;border:0;box-shadow:none;color:var(--texto);font:15px Rubik,sans-serif;padding:8px;text-decoration:underline}
-.aviso{min-height:22px;text-align:center;color:#FF8FA3;line-height:1.4}
-.fila{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid #5B21A6;border-radius:14px;padding:10px 12px;box-shadow:inset 0 0 14px #6A11CB55}
+body{background:var(--fondo);color:var(--tinta);font-family:'Baloo 2',sans-serif;font-size:17px}
+section{display:none;flex-direction:column;gap:14px;min-height:100vh;padding:58px 20px 28px;max-width:460px;margin:auto}
+section.on{display:flex}#jefe{padding-bottom:110px}
+.v{display:none;flex-direction:column;gap:14px}.v.ver{display:flex}
+.logo{display:block;width:50%;max-width:190px;margin:4px auto;border-radius:24%;border:4px solid var(--tinta);box-shadow:0 7px 0 var(--tinta)}
+h2{font-size:32px;font-weight:800;line-height:1.1}h3{font-size:20px;font-weight:800;margin-top:10px}p{line-height:1.4}.c{text-align:center}
+input{width:100%;padding:13px 16px;border-radius:14px;border:3px solid var(--tinta);background:#fff;color:var(--tinta);font:18px 'Baloo 2',sans-serif}
+button{width:100%;padding:12px;border:3px solid var(--tinta);border-radius:14px;background:var(--azul);color:#fff;font:800 18px 'Baloo 2',sans-serif;box-shadow:0 4px 0 var(--tinta)}
+button:active{transform:translateY(4px);box-shadow:none}button:disabled{opacity:.5}
+button:focus-visible,input:focus{outline:4px solid var(--amarillo)}
+button.sec{background:#fff;color:var(--tinta)}
+button.link{background:none;border:0;box-shadow:none;color:var(--tinta);text-decoration:underline;font-weight:500;font-size:16px}
+.aviso{min-height:22px;text-align:center;color:#B91C1C;font-weight:800}
+.fila{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--tinta);border-radius:14px;padding:8px 12px}
 .fila b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.fila button{width:auto;padding:9px 13px;font-size:15px;border-radius:10px}
-.punto{width:11px;height:11px;border-radius:50%;background:#55466B;flex:none}.punto.on{background:#39FF9C;box-shadow:0 0 10px #39FF9C}
-.lista{display:flex;flex-direction:column;gap:8px}
-.vacio{color:#9585B0;font-size:14px}
-.juegos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.juego{aspect-ratio:1.4;border:2px solid var(--oro);border-radius:18px;background:var(--panel);box-shadow:0 0 16px #FFC93C55,inset 0 0 22px #FFC93C22;display:flex;align-items:center;justify-content:center;color:var(--oro);font:17px 'Lilita One',sans-serif}
-#act{position:fixed;top:8px;right:8px;width:auto;padding:8px 12px;font-size:14px;border-radius:10px;background:var(--panel);box-shadow:0 0 10px #A020F077;z-index:9}
+.fila button{width:auto;padding:5px 11px;font-size:15px;box-shadow:none}
+.punto{width:12px;height:12px;border-radius:50%;background:#B8B2C8;flex:none}.punto.on{background:var(--verde)}
 .avatar{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none}
-#miFoto{width:130px;height:130px;border-radius:50%;object-fit:cover;margin:auto;border:3px solid var(--morado);box-shadow:0 0 22px var(--morado);background:var(--panel)}
-.carta{border:2px solid var(--oro);border-radius:18px;background:var(--panel);box-shadow:0 0 16px #FFC93C55;padding:26px 16px;text-align:center;font:30px 'Lilita One',sans-serif;color:var(--oro);overflow-wrap:anywhere}
-.check{display:flex;gap:10px;align-items:center;color:var(--texto)}.check input{width:22px;height:22px;flex:none}
+#miFoto{width:130px;height:130px;border-radius:50%;object-fit:cover;margin:auto;border:4px solid var(--tinta)}
+.lista{display:flex;flex-direction:column;gap:8px}.vacio{opacity:.6}
+.juegos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.juego{aspect-ratio:3/4;border-radius:18px;display:flex;align-items:flex-end;justify-content:center;padding:14px;font:800 22px 'Baloo 2',sans-serif}
+button.juego{background:var(--rojo)}
+div.juego{border:3px dashed #9A93AE;color:#6B6485;align-items:center;font-size:17px}
+.carta{border:3px solid var(--tinta);border-radius:18px;background:var(--amarillo);box-shadow:0 5px 0 var(--tinta);padding:26px 16px;text-align:center;font-size:28px;font-weight:800;overflow-wrap:anywhere}
+.check{display:flex;gap:10px;align-items:center}.check input{width:24px;height:24px;flex:none}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 12px 16px;background:#fff;border-top:3px solid var(--tinta)}
+.tabs button{font-size:15px;padding:9px 4px;background:#fff;color:var(--tinta);box-shadow:none}
+.tabs button.ver{background:var(--tinta);color:#fff}
+#act{position:fixed;top:8px;right:8px;width:auto;padding:4px 10px;font-size:14px;background:#fff;color:var(--tinta);z-index:9}
 </style></head><body>
 <button id="act" onclick="location.replace('https://errbuenoderto.github.io/Ludogames/index.html?v='+Date.now())">↻ Actualizar</button>
 <section id="carga" class="on"><img class="logo" alt="LudoGames" data-logo><p class="c" id="estadoCarga">Conectando…</p><button class="sec" onclick="location.reload()">Reintentar</button></section>
@@ -50,7 +51,7 @@ button.link{background:none;border:0;box-shadow:none;color:var(--texto);font:15p
 
 <section id="espera"><img class="logo" alt="LudoGames" data-logo><h2 class="c">Esperando permiso</h2><p class="c">El jefe tiene que aceptarte. No cierres, entrarás solo.</p><button class="link" onclick="salir()">Cerrar sesión</button></section>
 <section id="fuera"><img class="logo" alt="LudoGames" data-logo><h2 class="c">No tienes permiso</h2><p class="c">El jefe no te ha dejado entrar.</p><button class="link" onclick="salir()">Cerrar sesión</button></section>
-<section id="sala"><img class="logo" alt="LudoGames" data-logo><h2 class="c" id="hola"></h2><p class="c">Estás dentro.</p><div class="carta" id="cartaSala" onclick="ver()">Espera a que el jefe lance un juego</div><button class="sec" onclick="abrirPerfil()">Mi perfil</button><button class="link" onclick="salir()">Cerrar sesión</button></section>
+<section id="sala"><img class="logo" alt="LudoGames" data-logo><h2 class="c" id="hola"></h2><h3>Juegos</h3><div class="juegos"><button class="juego" onclick="ver()">Impostor</button><div class="juego">Próximamente</div></div><div class="carta" id="cartaSala" onclick="ver()">Espera a que el jefe lance un juego</div><button class="sec" onclick="abrirPerfil()">Mi perfil</button><button class="link" onclick="salir()">Cerrar sesión</button></section>
 
 <section id="perfil"><h2 class="c">Mi perfil</h2><img id="miFoto" alt="Tu foto">
  <input type="file" id="archivo" accept="image/*" style="display:none" onchange="foto(this)">
@@ -59,20 +60,21 @@ button.link{background:none;border:0;box-shadow:none;color:var(--texto);font:15p
  <div class="aviso" id="avisoPerfil"></div><button class="link" onclick="ir(volver)">Volver</button></section>
 
 <section id="jefe">
- <h2>Panel del jefe</h2>
  <div class="aviso" id="avisoJefe"></div>
- <h3 id="tp">Piden entrar</h3><div class="lista" id="pendiente"></div>
- <h3 id="ta">Dentro</h3><div class="lista" id="aceptado"></div>
- <h3 id="te">Echados</h3><div class="lista" id="echado"></div>
- <h3>Impostor</h3>
- <label class="check"><input type="checkbox" id="juego"> Yo también juego</label>
- <button onclick="lanzar()">Empezar ronda</button><button class="sec" onclick="terminar()">Terminar ronda</button>
- <div class="carta" id="cartaJefe" onclick="ver()">Sin ronda</div>
- <h3 id="tn">Nombres</h3>
- <input id="palabra" maxlength="30" placeholder="Nombre nuevo"><button class="sec" onclick="anadir()">Añadir nombre</button>
- <div class="lista" id="palabras"></div>
- <button class="sec" onclick="abrirPerfil()">Mi perfil</button>
- <button class="link" onclick="salir()">Cerrar sesión</button>
+ <div class="v ver" id="vJuegos"><h2>Juegos</h2><div class="juegos">
+  <button class="juego" onclick="pestana('vImpostor')">Impostor</button><div class="juego">Próximamente</div><div class="juego">Próximamente</div><div class="juego">Próximamente</div></div></div>
+ <div class="v" id="vImpostor"><button class="link" onclick="pestana('vJuegos')">Volver a juegos</button><h2>Impostor</h2>
+  <div class="carta" id="cartaJefe" onclick="ver()">Sin ronda</div>
+  <label class="check"><input type="checkbox" id="juego"> Yo también juego</label>
+  <button onclick="lanzar()">Empezar ronda</button><button class="sec" onclick="terminar()">Terminar ronda</button>
+  <h3 id="tn">Nombres</h3>
+  <input id="palabra" maxlength="30" placeholder="Nombre nuevo"><button class="sec" onclick="anadir()">Añadir nombre</button>
+  <div class="lista" id="palabras"></div></div>
+ <div class="v" id="vJugadores"><h2>Jugadores</h2>
+  <h3 id="tp">Piden entrar</h3><div class="lista" id="pendiente"></div>
+  <h3 id="ta">Dentro</h3><div class="lista" id="aceptado"></div>
+  <h3 id="te">Expulsados</h3><div class="lista" id="echado"></div></div>
+ <nav class="tabs"><button id="bvJuegos" class="ver" onclick="pestana('vJuegos')">Juegos</button><button id="bvJugadores" onclick="pestana('vJugadores')">Jugadores</button><button onclick="abrirPerfil()">Mi perfil</button><button onclick="salir()">Salir</button></nav>
 </section>
 
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js"></script>
@@ -143,10 +145,12 @@ function pintar(s){
   $(d.estado).appendChild(f)
  });
  Object.keys(n).forEach(function(k){if(!n[k]){var v=document.createElement('div');v.className='vacio';v.textContent='Nadie';$(k).appendChild(v)}});
- $('tp').textContent='Piden entrar ('+n.pendiente+')';$('ta').textContent='Dentro ('+n.aceptado+')'
+ $('tp').textContent='Piden entrar ('+n.pendiente+')';$('bvJugadores').textContent='Jugadores'+(n.pendiente?' ('+n.pendiente+')':'');$('ta').textContent='Dentro ('+n.aceptado+')'
 }
 
 var yoDatos={},gente={},palabras=[],carta=null,visible=false,volver='sala';
+function pestana(id){['vJuegos','vImpostor','vJugadores'].forEach(function(k){$(k).className='v'+(k===id?' ver':'')});
+ $('bvJuegos').className=id==='vJugadores'?'':'ver';$('bvJugadores').className=id==='vJugadores'?'ver':'';scrollTo(0,0)}
 function sinPermiso(){$('avisoJefe').textContent='Faltan las reglas nuevas en Firebase';$('cartaSala').textContent='Faltan las reglas nuevas en Firebase'}
 function abrirPerfil(){volver=actual;$('miNombre').value=yoDatos.nombre||'';$('miFoto').src=yoDatos.foto||LOGO;$('avisoPerfil').textContent='';ir('perfil')}
 function guardar(campo,valor,ok){db.ref('usuarios/'+auth.currentUser.uid+'/'+campo).set(valor).then(function(){$('avisoPerfil').textContent=ok},function(e){$('avisoPerfil').textContent=error(e)})}
