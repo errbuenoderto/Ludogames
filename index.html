@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#0D0914;color:#fff;font-family:sans-serif;min-height:100vh}
+section{display:none;flex-direction:column;gap:14px;min-height:100vh;padding:28px 22px;max-width:460px;margin:auto}
+section.on{display:flex}
+.logo{text-align:center;margin:auto 0 8px}
+.fichas{display:flex;justify-content:center;gap:12px;margin-bottom:18px}
+.fichas i{width:30px;height:30px;border-radius:9px;transform:rotate(45deg)}
+h1{font-size:44px;letter-spacing:1px;font-weight:900}h1 span{color:#B026FF}
+h2{font-size:28px}
+p{color:#BCAFD0;line-height:1.45}
+input{width:100%;padding:16px;border-radius:14px;border:2px solid #3A2163;background:#1B1228;color:#fff;font-size:18px;text-align:center;outline:none}
+input:focus{border-color:#B026FF}
+button{width:100%;padding:18px;border:0;border-radius:16px;font-size:19px;font-weight:700;background:#B026FF;color:#fff;box-shadow:0 5px 0 #6D139F}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #6D139F}
+button.sec{background:#3A2163;color:#fff;box-shadow:0 5px 0 #22133D}
+button.atr{width:auto;align-self:flex-start;background:none;box-shadow:none;color:#BCAFD0;padding:4px 0;font-size:16px}
+.abajo{margin-top:auto}
+.aviso{min-height:22px;text-align:center;color:#FF8F8F}
+.juegos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.juego{aspect-ratio:1;border:2px dashed #6B2FB5;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#8E85C4;font-size:40px;font-weight:900}
+.juego small{font-size:13px;font-weight:400;margin-top:6px}
+.tag{align-self:flex-start;background:#B026FF;color:#fff;border-radius:99px;padding:5px 12px;font-weight:700;font-size:13px}
+</style></head><body>
+<section id="inicio" class="on">
+ <div class="logo"><img src="logo.png" alt="LudoGames" style="width:72%;max-width:260px"></div>
+ <input id="nombre" maxlength="14" placeholder="Tu nombre" autocomplete="off">
+ <div class="aviso" id="aviso"></div>
+ <button onclick="unirse()">Unirme a la partida</button>
+ <button class="sec abajo" onclick="ir('pin')">Soy el jefe</button>
+</section>
+<section id="unirse">
+ <button class="atr" onclick="ir('inicio')">‹ Volver</button>
+ <h2 id="hola"></h2>
+ <p>La conexión entre móviles todavía no está hecha. Aquí esperarás a que el jefe empiece la partida.</p>
+</section>
+<section id="pin">
+ <button class="atr" onclick="ir('inicio')">‹ Volver</button>
+ <h2>Zona del jefe</h2><p>Escribe tu PIN.</p>
+ <input id="clave" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
+ <div class="aviso" id="mal"></div>
+ <button onclick="entrar()">Entrar</button>
+</section>
+<section id="jefe">
+ <button class="atr" onclick="ir('inicio')">‹ Salir</button>
+ <span class="tag">MODO JEFE</span>
+ <h2>Juegos</h2>
+ <div class="juegos"><div class="juego">?<small>Próximamente</small></div><div class="juego">?<small>Próximamente</small></div><div class="juego">?<small>Próximamente</small></div><div class="juego">?<small>Próximamente</small></div></div>
+</section>
+<script>
+var PIN='1234',actual='inicio';
+function $(i){return document.getElementById(i)}
+function ir(s){$(actual).className='';$(s).className='on';actual=s;$('aviso').textContent=$('mal').textContent='';$('clave').value=''}
+function unirse(){var n=$('nombre').value.trim();if(!n){$('aviso').textContent='Escribe tu nombre primero';return}
+ try{localStorage.setItem('nombre',n)}catch(e){}$('hola').textContent='Hola, '+n;ir('unirse')}
+function entrar(){if($('clave').value===PIN)ir('jefe');else $('mal').textContent='PIN incorrecto'}
+function atras(){if(actual==='inicio')return false;ir('inicio');return true}
+try{$('nombre').value=localStorage.getItem('nombre')||''}catch(e){}
+</script></body></html>
