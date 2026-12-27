@@ -35,6 +35,9 @@ div.juego{border:3px dashed #9A93AE;color:#6B6485;align-items:center;font-size:1
 .tabs button{font-size:15px;padding:9px 4px;background:#fff;color:var(--tinta);box-shadow:none}
 .tabs button.ver{background:var(--tinta);color:#fff}
 #act{position:fixed;top:8px;right:8px;width:auto;padding:4px 10px;font-size:14px;background:#fff;color:var(--tinta);z-index:9}
+#lienzo{width:100%;touch-action:none;background:#fff;border:3px solid var(--tinta);border-radius:14px}
+#gPinta{display:flex;flex-direction:column;gap:8px}.barra{display:flex;gap:6px;align-items:center}.barra button{font-size:14px;padding:6px}
+.barra input[type=color]{width:52px;height:44px;padding:2px;flex:none}.dib{width:100%;border:3px solid var(--tinta);border-radius:14px}
 </style></head><body>
 <button id="act" onclick="location.replace('https://errbuenoderto.github.io/Ludogames/index.html?v='+Date.now())">↻ Actualizar</button>
 <section id="carga" class="on"><img class="logo" alt="LudoGames" data-logo><p class="c" id="estadoCarga">Conectando…</p><button class="sec" onclick="location.reload()">Reintentar</button></section>
@@ -51,7 +54,7 @@ div.juego{border:3px dashed #9A93AE;color:#6B6485;align-items:center;font-size:1
 
 <section id="espera"><img class="logo" alt="LudoGames" data-logo><h2 class="c">Esperando permiso</h2><p class="c">El jefe tiene que aceptarte. No cierres, entrarás solo.</p><button class="link" onclick="salir()">Cerrar sesión</button></section>
 <section id="fuera"><img class="logo" alt="LudoGames" data-logo><h2 class="c">No tienes permiso</h2><p class="c">El jefe no te ha dejado entrar.</p><button class="link" onclick="salir()">Cerrar sesión</button></section>
-<section id="sala"><img class="logo" alt="LudoGames" data-logo><h2 class="c" id="hola"></h2><h3>Juegos</h3><div class="juegos"><button class="juego" onclick="ver()">Impostor</button><div class="juego">Próximamente</div></div><div class="carta" id="cartaSala" onclick="ver()">Espera a que el jefe lance un juego</div><button class="sec" onclick="abrirPerfil()">Mi perfil</button><button class="link" onclick="salir()">Cerrar sesión</button></section>
+<section id="sala"><img class="logo" alt="LudoGames" data-logo><h2 class="c" id="hola"></h2><h3>Juegos</h3><div class="juegos"><button class="juego" onclick="ver()">Impostor</button><button class="juego" style="background:var(--verde)" onclick="gIr()">Teléfono dibujado</button></div><div class="carta" id="cartaSala" onclick="ver()">Espera a que el jefe lance un juego</div><button class="sec" onclick="abrirPerfil()">Mi perfil</button><button class="link" onclick="salir()">Cerrar sesión</button></section>
 
 <section id="perfil"><h2 class="c">Mi perfil</h2><img id="miFoto" alt="Tu foto">
  <input type="file" id="archivo" accept="image/*" style="display:none" onchange="foto(this)">
@@ -59,10 +62,25 @@ div.juego{border:3px dashed #9A93AE;color:#6B6485;align-items:center;font-size:1
  <input id="miNombre" maxlength="14" placeholder="Tu nombre"><button onclick="guardarNombre()">Guardar nombre</button>
  <div class="aviso" id="avisoPerfil"></div><button class="link" onclick="ir(volver)">Volver</button></section>
 
+<section id="gartic"><h2 class="c" id="gTit"></h2><div class="c" id="gReloj"></div>
+ <div class="carta" id="gPista"></div><img class="dib" id="gVer" alt="Dibujo recibido">
+ <input id="gTexto" maxlength="100" placeholder="Escribe aquí">
+ <div id="gPinta"><canvas id="lienzo" width="360" height="360"></canvas>
+  <div class="barra"><button id="mP" onclick="modoG(false)">Pintar</button><button class="sec" id="mM" onclick="modoG(true)">Mover fotos</button></div>
+  <div class="barra"><input type="color" id="color" value="#1f1a3d"><input type="range" id="grosor" min="2" max="30" value="5"><button class="sec" id="goma" onclick="gGoma()">Goma</button><button class="sec" onclick="gBorrar()">Limpiar</button></div>
+  <input type="file" id="gFile" accept="image/*" style="display:none" onchange="gSubir(this)">
+  <div class="barra"><button class="sec" onclick="$('gFile').click()">Subir foto</button><button class="sec" onclick="gTam(1.15)">+</button><button class="sec" onclick="gTam(.87)">−</button><button class="sec" onclick="gContorno()">Contorno</button><button class="sec" onclick="gQuitar()">Quitar</button></div></div>
+ <button id="gEnviar" onclick="gMandar()">Enviar</button><div class="lista" id="album"></div>
+ <button class="link" onclick="ir(gJefe?'jefe':'sala')">Volver</button></section>
+
 <section id="jefe">
  <div class="aviso" id="avisoJefe"></div>
  <div class="v ver" id="vJuegos"><h2>Juegos</h2><div class="juegos">
-  <button class="juego" onclick="pestana('vImpostor')">Impostor</button><div class="juego">Próximamente</div><div class="juego">Próximamente</div><div class="juego">Próximamente</div></div></div>
+  <button class="juego" onclick="pestana('vImpostor')">Impostor</button><button class="juego" style="background:var(--verde)" onclick="pestana('vGartic')">Teléfono dibujado</button><div class="juego">Próximamente</div><div class="juego">Próximamente</div></div></div>
+ <div class="v" id="vGartic"><button class="link" onclick="pestana('vJuegos')">Volver a juegos</button><h2>Teléfono dibujado</h2>
+  <label>Segundos por turno<input id="gSeg" type="number" min="20" max="600" value="90"></label>
+  <label class="check"><input type="checkbox" id="gYo" checked> Yo también juego</label>
+  <button onclick="gEmpezar()">Empezar partida</button><button class="sec" onclick="gIr()">Ver partida</button><button class="sec" onclick="gTerminar()">Terminar partida</button></div>
  <div class="v" id="vImpostor"><button class="link" onclick="pestana('vJuegos')">Volver a juegos</button><h2>Impostor</h2>
   <div class="carta" id="cartaJefe" onclick="ver()">Sin ronda</div>
   <label class="check"><input type="checkbox" id="juego"> Yo también juego</label>
@@ -123,7 +141,7 @@ function entrar(u){
    escuchar(db.ref('palabras'),lista,sinPermiso);escuchar(db.ref('cartas/'+u.uid),recibir,sinPermiso);return}
   escuchar(yo,function(s){var d=s.val()||{};$('hola').textContent='Hola, '+(d.nombre||'');
    yoDatos=d;var s2=d.estado==='aceptado'?'sala':d.estado==='echado'?'fuera':'espera';
-   if(!(actual==='perfil'&&s2==='sala'))ir(s2)});
+   if(!((actual==='perfil'||actual==='gartic')&&s2==='sala'))ir(s2)});
   escuchar(db.ref('cartas/'+u.uid),recibir,sinPermiso)
  }).catch(fallo)
 }
@@ -149,7 +167,7 @@ function pintar(s){
 }
 
 var yoDatos={},gente={},palabras=[],carta=null,visible=false,volver='sala';
-function pestana(id){['vJuegos','vImpostor','vJugadores'].forEach(function(k){$(k).className='v'+(k===id?' ver':'')});
+function pestana(id){['vJuegos','vImpostor','vJugadores','vGartic'].forEach(function(k){$(k).className='v'+(k===id?' ver':'')});
  $('bvJuegos').className=id==='vJugadores'?'':'ver';$('bvJugadores').className=id==='vJugadores'?'ver':'';scrollTo(0,0)}
 function sinPermiso(){$('avisoJefe').textContent='Faltan las reglas nuevas en Firebase';$('cartaSala').textContent='Faltan las reglas nuevas en Firebase'}
 function abrirPerfil(){volver=actual;$('miNombre').value=yoDatos.nombre||'';$('miFoto').src=yoDatos.foto||LOGO;$('avisoPerfil').textContent='';ir('perfil')}
@@ -189,4 +207,80 @@ else{
  auth=firebase.auth();db=firebase.database();
  auth.onAuthStateChanged(function(u){parar();if(u){ir('carga');$('estadoCarga').textContent='Entrando…';entrar(u)}else{$('clave').value='';modo(false);ir('login')}})
 }
+
+// Teléfono dibujado
+var G=null,gCad={},gJefe=false,gRefs=[],gT=null,gClave='',gEnviado=false,gMover=false,borra=false,fotos=[],sel=null,toque=null;
+var cv=$('lienzo'),cx=cv.getContext('2d'),capa=document.createElement('canvas'),tx=capa.getContext('2d');capa.width=capa.height=360;
+function pinta(){cx.fillStyle='#fff';cx.fillRect(0,0,360,360);fotos.forEach(function(f){cx.drawImage(f.ver,f.x,f.y,f.w,f.h)});cx.drawImage(capa,0,0)}
+function punto(e){var r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*360/cv.clientWidth,y:(e.clientY-r.top)*360/cv.clientHeight}}
+cv.onpointerdown=function(e){cv.setPointerCapture(e.pointerId);toque=punto(e);
+ if(gMover){sel=fotos.slice().reverse().find(function(f){return toque.x>=f.x&&toque.x<=f.x+f.w&&toque.y>=f.y&&toque.y<=f.y+f.h})||sel}else trazo(toque)};
+cv.onpointermove=function(e){if(!toque)return;var p=punto(e);if(gMover){if(sel){sel.x+=p.x-toque.x;sel.y+=p.y-toque.y;pinta()}}else trazo(p);toque=p};
+cv.onpointerup=cv.onpointercancel=function(){toque=null};
+function trazo(p){tx.globalCompositeOperation=borra?'destination-out':'source-over';tx.strokeStyle=$('color').value;tx.lineWidth=+$('grosor').value;tx.lineCap='round';
+ tx.beginPath();tx.moveTo(toque.x,toque.y);tx.lineTo(p.x+.1,p.y);tx.stroke();pinta()}
+function modoG(m){gMover=m;$('mP').className=m?'sec':'';$('mM').className=m?'':'sec'}
+function gGoma(){borra=!borra;$('goma').className=borra?'':'sec';modoG(false)}
+function gBorrar(){tx.clearRect(0,0,360,360);pinta()}
+function gSubir(i){var file=i.files[0];i.value='';if(!file)return;if(fotos.length>=3){alert('Máximo 3 fotos');return}
+ var im=new Image(),u=URL.createObjectURL(file);im.onload=function(){var k=Math.min(1,360/Math.max(im.width,im.height)),c=document.createElement('canvas');
+  c.width=Math.max(1,im.width*k|0);c.height=Math.max(1,im.height*k|0);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+  sel={orig:c,ver:c,x:60,y:60,w:c.width*.65,h:c.height*.65};fotos.push(sel);modoG(true);pinta()};im.src=u}
+function gTam(k){if(sel){sel.w*=k;sel.h*=k;pinta()}}
+function gQuitar(){fotos=fotos.filter(function(f){return f!==sel});sel=fotos[fotos.length-1]||null;pinta()}
+function bordes(c){var w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data,g=[],o=document.createElement('canvas');o.width=w;o.height=h;
+ var ox=o.getContext('2d'),s=ox.createImageData(w,h);for(var i=0;i<w*h;i++)g[i]=d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11;
+ for(var y=1;y<h-1;y++)for(var x=1;x<w-1;x++){var n=y*w+x,
+  a=g[n-w+1]+2*g[n+1]+g[n+w+1]-g[n-w-1]-2*g[n-1]-g[n+w-1],b=g[n+w-1]+2*g[n+w]+g[n+w+1]-g[n-w-1]-2*g[n-w]-g[n-w+1];
+  if(Math.abs(a)+Math.abs(b)>130)s.data[n*4+3]=255}
+ ox.putImageData(s,0,0);return o}
+function gContorno(){if(!sel)return;sel.ver=sel.ver===sel.orig?bordes(sel.orig):sel.orig;pinta()}
+function ver1(id,si){$(id).style.display=si?'':'none'}
+function gPintar(){
+ if(!G){['gReloj','gPista','gVer','gTexto','gPinta','gEnviar'].forEach(function(i){ver1(i,false)});$('gTit').textContent='No hay partida';$('album').textContent='';return}
+ var N=G.orden.length,r=G.ronda,i=G.orden.indexOf(auth.currentUser.uid),clave=G.id+'-'+r;
+ if(clave===gClave)return;gClave=clave;clearInterval(gT);$('album').textContent='';
+ ['gReloj','gPista','gVer','gTexto','gPinta','gEnviar'].forEach(function(k){ver1(k,false)});
+ if(r>=N){$('gTit').textContent='Resultados';album();return}
+ if(i<0){$('gTit').textContent='Partida en marcha';return}
+ var c=(i-r+N)%N,dibuja=r%2===1;gEnviado=false;$('gTit').textContent='Turno '+(r+1)+' de '+N;
+ db.ref('gartic/cadenas/'+c).get().then(function(s){if(gClave!==clave)return;var v=s.val()||{},ant=v[r-1];
+  if(v[r]){gEsperar();return}
+  ver1('gReloj',true);ver1('gEnviar',true);$('gEnviar').disabled=false;$('gEnviar').textContent='Enviar';
+  if(dibuja){ver1('gPista',true);$('gPista').textContent='Dibuja: '+(ant?ant.t:'lo que quieras');ver1('gPinta',true);fotos=[];sel=null;gBorrar();modoG(false)}
+  else{ver1('gTexto',true);$('gTexto').value='';ver1('gPista',true);$('gPista').textContent=r?'¿Qué es este dibujo?':'Escribe una frase';
+   if(ant&&ant.t.indexOf('data:image/')===0){ver1('gVer',true);$('gVer').src=ant.t}}
+  var fin=Date.now()+G.seg*1000;function tic(){var q=Math.max(0,Math.ceil((fin-Date.now())/1000));$('gReloj').textContent='Quedan '+q+' s';if(!q){clearInterval(gT);gMandar()}}
+  tic();gT=setInterval(tic,500)},sinG)}
+function gEsperar(){clearInterval(gT);['gReloj','gPista','gVer','gTexto','gPinta'].forEach(function(k){ver1(k,false)});ver1('gEnviar',true);$('gEnviar').disabled=true;$('gEnviar').textContent='Enviado, espera a los demás'}
+function gMandar(){if(gEnviado||!G)return;gEnviado=true;var N=G.orden.length,r=G.ronda,uid=auth.currentUser.uid,c=(G.orden.indexOf(uid)-r+N)%N;
+ var t=r%2?cv.toDataURL('image/jpeg',.6):($('gTexto').value.trim()||'(sin texto)');
+ db.ref('gartic/cadenas/'+c+'/'+r).set({uid:uid,t:t}).then(gEsperar,function(e){gEnviado=false;sinG(e)})}
+function album(){db.ref('gartic/cadenas').get().then(function(s){var v=s.val()||{};$('album').textContent='';G.orden.forEach(function(x,c){
+ var h=document.createElement('h3');h.textContent='Historia '+(c+1);$('album').appendChild(h);
+ for(var r=0;r<G.orden.length;r++){var e=v[c]&&v[c][r];if(!e)continue;var q=document.createElement('p');q.textContent=((G.nombres||{})[e.uid]||'Jugador')+':';
+  var img=e.t.indexOf('data:image/')===0,m=document.createElement(img?'img':'div');if(img){m.src=e.t;m.className='dib'}else{m.textContent=e.t;m.className='fila'}
+  $('album').appendChild(q);$('album').appendChild(m)}})},sinG)}
+function sinG(){alert('No se pudo. Publica las reglas nuevas en Firebase')}
+function gIr(){gClave='';ir('gartic');gPintar()}
+function gEmpezar(){var yo=auth.currentUser.uid,j=Object.keys(gente).filter(function(id){return id!==yo&&gente[id].estado==='aceptado'&&gente[id].conectado});
+ if($('gYo').checked)j.push(yo);if(j.length<3){alert('Hacen falta al menos 3 jugadores conectados');return}
+ j.sort(function(){return Math.random()-.5});var seg=Math.min(600,Math.max(20,+$('gSeg').value||90));
+ db.ref('gartic').set({partida:{id:Date.now(),orden:j,nombres:j.reduce(function(o,id){o[id]=(gente[id]||{}).nombre||'Jugador';return o},{}),ronda:0,seg:seg}}).then(function(){if($('gYo').checked)gIr()},sinG)}
+function gTerminar(){db.ref('gartic').remove().catch(sinG)}
+// El móvil del jefe pasa de turno
+var gPaso=null,gPasoClave='';
+function siguiente(){if(G)db.ref('gartic/partida/ronda').set(G.ronda+1)}
+function control(){if(!gJefe||!G||G.ronda>=G.orden.length){clearTimeout(gPaso);gPasoClave='';return}
+ var clave=G.id+'-'+G.ronda,n=0;G.orden.forEach(function(x,c){if(gCad[c]&&gCad[c][G.ronda])n++});
+ if(gPasoClave!==clave){clearTimeout(gPaso);gPasoClave=clave;gPaso=setTimeout(siguiente,(G.seg+8)*1000)}
+ if(n===G.orden.length){clearTimeout(gPaso);siguiente()}}
+function gOir(ref,fn){ref.on('value',fn,function(){});gRefs.push(ref)}
+if(auth)auth.onAuthStateChanged(function(u){gRefs.forEach(function(r){r.off()});gRefs=[];G=null;gClave='';clearInterval(gT);clearTimeout(gPaso);if(!u)return;
+ var listo=false,ref=db.ref('usuarios/'+u.uid+'/estado');
+ ref.on('value',function(s){if(s.val()!=='aceptado'||listo)return;listo=true;
+  db.ref('jefe').get().then(function(j){gJefe=j.val()===u.uid;
+   gOir(db.ref('gartic/partida'),function(p){var antes=G;G=p.val();
+    if(G&&G.orden.indexOf(u.uid)>=0&&(!antes||antes.id!==G.id))gIr();else if(actual==='gartic')gPintar();control()});
+   if(gJefe)gOir(db.ref('gartic/cadenas'),function(c){gCad=c.val()||{};control()})})});gRefs.push(ref)});
 </script></body></html>
