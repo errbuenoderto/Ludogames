@@ -24,7 +24,9 @@ button.link{background:none;color:#BCAFD0;font-size:15px;padding:6px;font-weight
 .vacio{color:#7E7396;font-size:14px}
 .juegos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .juego{aspect-ratio:1.4;border:2px dashed #6B2FB5;border-radius:18px;display:flex;align-items:center;justify-content:center;color:#8E85C4;font-size:14px}
+#act{position:fixed;top:8px;right:8px;width:auto;padding:8px 12px;font-size:13px;border-radius:10px;background:#3A2163;z-index:9}
 </style></head><body>
+<button id="act" onclick="location.replace('https://errbuenoderto.github.io/Ludogames/index.html?v='+Date.now())">↻ Actualizar</button>
 <section id="carga" class="on"><img class="logo" alt="LudoGames" data-logo><p class="c" id="estadoCarga">Conectando…</p><button class="sec" onclick="location.reload()">Reintentar</button></section>
 
 <section id="login"><img class="logo" alt="LudoGames" data-logo>
