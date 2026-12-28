@@ -64,9 +64,12 @@ body.grande #gartic h2{font-size:22px}
 #chatGrande{display:none;position:fixed;inset:0;z-index:20;background:var(--fondo);flex-direction:column;gap:8px;padding:12px}
 #chatGrande.on{display:flex}#chatLista{flex:1;overflow-y:auto;background:#fff;border:3px solid var(--tinta);border-radius:14px;padding:10px;overflow-wrap:anywhere}
 #chatGrande .barra button{width:auto;padding:12px}
+#sim{display:none;position:fixed;inset:0;z-index:30;background:var(--fondo);flex-direction:column;gap:14px;padding:30px 20px;justify-content:center}#sim.on{display:flex}
 </style></head><body>
 <button id="act" onclick="location.replace('https://errbuenoderto.github.io/Ludogames/index.html?v='+Date.now())">↻ Actualizar</button>
 <button id="tam" onclick="cambiarTam()">⛶ Grande</button>
+<div id="sim"><h2 class="c" id="simTit"></h2><div class="carta" id="simCarta" style="display:none"></div>
+ <button id="simJugar">Jugar</button><button class="sec" id="simMirar">Mirar (espectador)</button><button class="link" onclick="simCerrar()">Volver</button></div>
 <section id="carga" class="on"><img class="logo" alt="LudoGames" data-logo><p class="c" id="estadoCarga">Conectando…</p><button class="sec" onclick="location.reload()">Reintentar</button></section>
 
 <section id="login"><img class="logo" alt="LudoGames" data-logo>
@@ -113,8 +116,8 @@ body.grande #gartic h2{font-size:22px}
 
 <section id="jefe">
  <div class="aviso" id="avisoJefe"></div>
- <div class="v ver" id="vJuegos"><h2>Juegos</h2><div class="juegos">
-  <button class="juego" onclick="pestana('vImpostor')">Impostor</button><button class="juego" style="background:var(--verde)" onclick="pestana('vGartic')">Teléfono dibujado</button><button class="juego" style="background:var(--azul)" onclick="penAbrir()">Penaltis</button><div class="juego">Próximamente</div></div></div>
+ <div class="v ver" id="vJuegos"><h2>Juegos</h2><label class="check"><input type="checkbox" id="simOn" onchange="simGuardar()"> 🧪 Modo simulación (solo tú)</label><div class="juegos">
+  <button class="juego" onclick="abrirJuego('i')">Impostor</button><button class="juego" style="background:var(--verde)" onclick="abrirJuego('g')">Teléfono dibujado</button><button class="juego" style="background:var(--azul)" onclick="abrirJuego('p')">Penaltis</button><div class="juego">Próximamente</div></div></div>
  <div class="v" id="vGartic"><button class="link" onclick="pestana('vJuegos')">Volver a juegos</button><h2>Teléfono dibujado</h2>
   <label>Segundos por turno<input id="gSeg" type="number" min="20" max="600" value="90"></label>
   <label class="check"><input type="checkbox" id="gYo" checked> Yo también juego</label>
@@ -315,7 +318,7 @@ function gEmpezar(){var yo=auth.currentUser.uid,j=Object.keys(gente).filter(func
 function gTerminar(){db.ref('gartic').remove().catch(sinG)}
 function gProbar(){var u=auth.currentUser.uid,n={};n[u]='Tú';gPru=[];
  G={prueba:true,id:'p'+Date.now(),orden:[u,u,u],nombres:n,ronda:0,seg:Math.min(600,Math.max(20,+$('gSeg').value||90))};gIr()}
-function gSalir(){if(G&&G.prueba){clearInterval(gT);G=gReal;gClave=''}ir(gJefe?'jefe':'sala')}
+function gSalir(){simParar();if(G&&G.prueba){clearInterval(gT);G=gReal;gClave=''}ir(gJefe?'jefe':'sala')}
 function probarImpostor(){var w=palabras.length?palabras[Math.floor(Math.random()*palabras.length)].t:'Nombre de ejemplo';
  carta={texto:Math.random()<.34?'IMPOSTOR':w};visible=false;mostrar()}
 // El móvil del jefe pasa de turno
@@ -352,7 +355,7 @@ function pNombre(id){return(P.nombres||{})[id]||'Jugador'}
 function pMarcador(g){[P.a,P.b].forEach(function(id,i){$('pM'+i).textContent=pNombre(id)+': '+g[i]})}
 function ver2(q,si){[].forEach.call(document.querySelectorAll(q),function(e){e.style.display=si?'':'none'})}
 function pJuego(){return !!P&&(P.a===pYo()||P.b===pYo())}
-function pMensajes(){var m=P&&!P.prueba&&(pDatos.chat||{})[P.id]||{};return Object.keys(m).sort().map(function(k){return m[k]})}
+function pMensajes(){var m=P&&P.sim?pLocal.chat:P&&!P.prueba&&(pDatos.chat||{})[P.id]||{};return Object.keys(m).sort().map(function(k){return m[k]})}
 function pLineas(el,l){el.textContent='';l.forEach(function(x){var d=document.createElement('div'),b=document.createElement('b');b.textContent=x.n+': ';d.appendChild(b);d.appendChild(document.createTextNode(x.m));el.appendChild(d)})}
 // enseña solo lo que tiene sentido según seas jugador o espectador
 function pRol(){
@@ -362,13 +365,14 @@ function pRol(){
  var e=$('penEntrar');e.style.display=pReal?'':'none';
  e.textContent=pReal&&(pReal.a===pYo()||pReal.b===pYo())?'⚽ Mi tanda':'👀 Ver penaltis';
  $('pElegir').style.display=soy&&!pCalc().fin?'':'none';
- $('chatMini').style.visibility=P&&!P.prueba?'':'hidden';
+ $('chatMini').style.visibility=P&&(!P.prueba||P.sim)?'':'hidden';
  if(m.length)pLineas($('chatMini'),m.slice(-3));else $('chatMini').textContent=soy?'💬 Chat del público':'💬 Toca para chatear';
  var l=$('chatLista'),abajo=l.scrollHeight-l.scrollTop-l.clientHeight<40;pLineas(l,m);if(abajo)l.scrollTop=l.scrollHeight;
- if(soy||!P||P.prueba)chatCerrar()}
-function chatAbrir(){if(!P||P.prueba||pJuego())return;$('chatGrande').classList.add('on');var l=$('chatLista');l.scrollTop=l.scrollHeight}
+ if(soy||!P||(P.prueba&&!P.sim))chatCerrar()}
+function chatAbrir(){if(!P||(P.prueba&&!P.sim)||pJuego())return;$('chatGrande').classList.add('on');var l=$('chatLista');l.scrollTop=l.scrollHeight}
 function chatCerrar(){$('chatGrande').classList.remove('on')}
-function chatEnviar(){var t=$('chatTexto').value.trim();if(!t||!P||P.prueba||pJuego())return;$('chatTexto').value='';
+function chatEnviar(){var t=$('chatTexto').value.trim();if(!t||!P||(P.prueba&&!P.sim)||pJuego())return;$('chatTexto').value='';
+ if(P.sim){pLocal.chat.push({n:yoDatos.nombre||'Tú',m:t});pRol();return}
  db.ref('penaltis/chat/'+P.id).push({uid:pYo(),n:(yoDatos.nombre||'Jugador').slice(0,14),m:t.slice(0,120)}).catch(function(x){$('chatTexto').value=t;pError(x)})}
 function pPintar(){
  pRol();
@@ -410,7 +414,7 @@ function penEmpezar(){var a=$('pA').value,b=$('pB').value;if(a===b){alert('Elige
  db.ref('penaltis/chat').remove().then(function(){return db.ref('penaltis/tiros').remove()}).then(function(){return db.ref('penaltis/partida').set({id:Date.now(),a:a,b:b,nombres:n})}).then(function(){if(a===pYo()||b===pYo())penVer()},pError)}
 function penTerminar(){db.ref('penaltis/partida').remove().catch(pError)}
 function penProbar(){var n={cpu:'Máquina'};n[pYo()]='Tú';pLocal.tiros={};P={prueba:true,id:'x'+Date.now(),a:pYo(),b:'cpu',nombres:n};penVer()}
-function penSalir(){clearTimeout(pPausa);pPausa=null;if(P&&P.prueba){P=pReal;pVistos=-1}ir(pJefe?'jefe':'sala');pRol()}
+function penSalir(){simParar();clearTimeout(pPausa);pPausa=null;if(P&&P.prueba){P=pReal;pVistos=-1}ir(pJefe?'jefe':'sala');pRol()}
 if(auth)auth.onAuthStateChanged(function(u){if(pRef){pRef.off();pRef=null}P=pReal=null;pDatos={};pJefe=false;clearTimeout(pPausa);pPausa=null;if(!u)return;
  var est=db.ref('usuarios/'+u.uid+'/estado'),listo=false;gRefs.push(est);
  est.on('value',function(s){if(s.val()!=='aceptado'||listo)return;listo=true;
@@ -418,4 +422,42 @@ if(auth)auth.onAuthStateChanged(function(u){if(pRef){pRef.off();pRef=null}P=pRea
    pRef.on('value',function(v){pDatos=v.val()||{};var antes=pReal;pReal=pDatos.partida||null;
     if(P&&P.prueba&&!(pReal&&(pReal.a===u.uid||pReal.b===u.uid)))return;
     P=pReal;if(P&&(!antes||antes.id!==P.id)){pVistos=-1;if(P.a===u.uid||P.b===u.uid){penVer();return}}pPintar()},function(){})})})});
+
+// Modo simulacion del jefe: todo ocurre en su movil, no se escribe nada en la base
+var simT=[],simRonda=false;
+function simParar(){simT.forEach(clearInterval);simT=[]}
+function simGuardar(){try{localStorage.setItem('sim',$('simOn').checked?'1':'')}catch(e){}}
+try{$('simOn').checked=!!localStorage.getItem('sim')}catch(e){}
+function simCerrar(){$('sim').classList.remove('on')}
+function abrirJuego(j){
+ if(!$('simOn').checked){if(j==='p')penAbrir();else pestana(j==='i'?'vImpostor':'vGartic');return}
+ $('simTit').textContent='Simulación: '+{i:'Impostor',g:'Teléfono dibujado',p:'Penaltis'}[j];
+ $('simCarta').style.display='none';$('simCarta').onclick=null;
+ $('simJugar').onclick=function(){simEmpezar(j,true)};$('simMirar').onclick=function(){simEmpezar(j,false)};
+ $('sim').classList.add('on')}
+function simEmpezar(j,juego){
+ simParar();
+ if(j==='i'){var c=$('simCarta'),visto=false,w=palabras.length?palabras[Math.floor(Math.random()*palabras.length)].t:'Nombre de ejemplo';
+  if(Math.random()<.34)w='IMPOSTOR';c.style.display='';
+  c.textContent=juego?'Toca para ver tu carta':'Ronda en marcha. No tienes carta';
+  c.onclick=juego?function(){visto=!visto;c.textContent=visto?w:'Toca para ver tu carta'}:null;return}
+ simCerrar();
+ if(j==='p')simPenaltis(juego);else simGartic(juego)}
+function simPenaltis(juego){
+ var yo=pYo(),n={bot1:'Lucía',bot2:'Marcos'};n[yo]='Tú';
+ pLocal.tiros={};pLocal.chat=[];
+ P={prueba:true,sim:true,id:'s'+Date.now(),a:juego?yo:'bot1',b:juego?'bot1':'bot2',nombres:n};penVer();
+ var frases=['¡Vamos!','Al centro, hazme caso','Qué malo eres 😂','Este lo para','GOOOL','Izquierda seguro','Vaya paradón','Nervios...'],gente=['Sara','Pablo','Nora'],k=0;
+ simT.push(setInterval(function(){pLocal.chat.push({n:gente[k%3],m:frases[k%frases.length]});k++;pRol()},2500));
+ if(!juego)simT.push(setInterval(function(){var c=pCalc();if(c.fin||pPausa)return;var l=['izq','cen','der'];
+  pLocal.tiros[c.n]={t:l[Math.floor(Math.random()*3)],p:l[Math.floor(Math.random()*3)]};pPintar()},4000))}
+function simDibujo(){var c=document.createElement('canvas');c.width=c.height=360;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,360,360);
+ x.lineWidth=6;x.strokeStyle='#1f1a3d';x.beginPath();x.arc(180,170,90,0,7);x.stroke();x.beginPath();x.arc(150,145,8,0,7);x.arc(210,145,8,0,7);x.fill();x.beginPath();x.arc(180,185,45,.3,2.8);x.stroke();return c.toDataURL('image/jpeg',.6)}
+function simGartic(juego){
+ if(juego){gProbar();return}
+ var n={b1:'Lucía',b2:'Marcos',b3:'Sara'};
+ gPru=[{uid:'b1',t:'Un señor muy contento'},{uid:'b2',t:simDibujo()},{uid:'b3',t:'Una patata feliz'}];
+ G={prueba:true,id:'s'+Date.now(),orden:['b1','b2','b3'],nombres:n,ronda:0,seg:90};gIr();
+ simT.push(setInterval(function(){if(G&&G.prueba&&G.ronda<3){G.ronda++;gPintar()}else simParar()},3000))}
+if(auth)auth.onAuthStateChanged(function(){simParar();simCerrar()});
 </script></body></html>
