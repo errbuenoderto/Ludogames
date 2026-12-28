@@ -58,6 +58,12 @@ body.grande #pen>button.sec{padding:5px;font-size:15px}
 body.grande #pen>button.link{padding:0}
 body.grande #gartic{max-width:none;padding:46px 4px 8px;gap:6px}
 body.grande #gartic h2{font-size:22px}
+.pcab{display:flex;gap:8px;align-items:center;justify-content:space-between}.pcab h2{font-size:24px!important;flex:1}
+#chatMini{width:48%;height:78px;flex:none;overflow:hidden;background:#fff;border:3px solid var(--tinta);border-radius:12px;padding:3px 8px;font-size:13px;line-height:1.3;display:flex;flex-direction:column;justify-content:flex-end}
+#chatMini div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+#chatGrande{display:none;position:fixed;inset:0;z-index:20;background:var(--fondo);flex-direction:column;gap:8px;padding:12px}
+#chatGrande.on{display:flex}#chatLista{flex:1;overflow-y:auto;background:#fff;border:3px solid var(--tinta);border-radius:14px;padding:10px;overflow-wrap:anywhere}
+#chatGrande .barra button{width:auto;padding:12px}
 </style></head><body>
 <button id="act" onclick="location.replace('https://errbuenoderto.github.io/Ludogames/index.html?v='+Date.now())">↻ Actualizar</button>
 <button id="tam" onclick="cambiarTam()">⛶ Grande</button>
@@ -75,7 +81,7 @@ body.grande #gartic h2{font-size:22px}
 
 <section id="espera"><img class="logo" alt="LudoGames" data-logo><h2 class="c">Esperando permiso</h2><p class="c">El jefe tiene que aceptarte. No cierres, entrarás solo.</p><button class="link" onclick="salir()">Cerrar sesión</button></section>
 <section id="fuera"><img class="logo" alt="LudoGames" data-logo><h2 class="c">No tienes permiso</h2><p class="c">El jefe no te ha dejado entrar.</p><button class="link" onclick="salir()">Cerrar sesión</button></section>
-<section id="sala"><img class="logo" alt="LudoGames" data-logo><h2 class="c" id="hola"></h2><h3>Juegos</h3><div class="juegos"><button class="juego" onclick="ver()">Impostor</button><button class="juego" style="background:var(--verde)" onclick="gIr()">Teléfono dibujado</button></div><div class="carta" id="cartaSala" onclick="ver()">Espera a que el jefe lance un juego</div><button class="sec" onclick="abrirPerfil()">Mi perfil</button><button class="link" onclick="salir()">Cerrar sesión</button></section>
+<section id="sala"><img class="logo" alt="LudoGames" data-logo><h2 class="c" id="hola"></h2><h3>Juegos</h3><div class="juegos"><button class="juego solo-i" style="display:none" onclick="ver()">Impostor</button><button class="juego solo-g" style="background:var(--verde);display:none" onclick="gIr()">Teléfono dibujado</button><button id="penEntrar" class="juego" style="background:var(--azul);display:none" onclick="penVer()"></button></div><div class="carta" id="cartaSala" onclick="ver()">Espera a que el jefe lance un juego</div><button class="sec" onclick="abrirPerfil()">Mi perfil</button><button class="link" onclick="salir()">Cerrar sesión</button></section>
 
 <section id="perfil"><h2 class="c">Mi perfil</h2><img id="miFoto" alt="Tu foto">
  <input type="file" id="archivo" accept="image/*" style="display:none" onchange="foto(this)">
@@ -94,13 +100,15 @@ body.grande #gartic h2{font-size:22px}
  <button id="gEnviar" onclick="gMandar()">Enviar</button><div class="lista" id="album"></div>
  <button class="link" onclick="gSalir()">Volver</button></section>
 
-<section id="pen"><h2 class="c" id="pTit">Penaltis</h2>
+<section id="pen"><div class="pcab"><h2 id="pTit">Penaltis</h2><div id="chatMini" onclick="chatAbrir()"></div></div>
+ <div id="chatGrande"><button class="sec" onclick="chatCerrar()">Cerrar chat</button><div id="chatLista"></div>
+  <div class="barra"><input id="chatTexto" maxlength="120" placeholder="Escribe un mensaje" onkeydown="if(event.key==='Enter')chatEnviar()"><button onclick="chatEnviar()">Enviar</button></div></div>
  <div class="marcador"><div id="pM0"></div><div id="pM1"></div></div>
  <div class="campo"><div class="porteria"></div><div class="pcara" id="pPortero"></div><div class="pcara" id="pTirador"></div><div class="balon" id="pBalon">⚽</div></div>
  <div class="carta" id="pTexto"></div>
  <div class="barra" id="pBotones"><button onclick="penElegir('izq')">Izquierda</button><button onclick="penElegir('cen')">Centro</button><button onclick="penElegir('der')">Derecha</button></div>
  <input type="file" id="pFile" accept="image/*" style="display:none" onchange="penCara(this)">
- <button class="sec" onclick="$('pFile').click()">Elegir mi cara</button>
+ <button class="sec" id="pElegir" onclick="$('pFile').click()">Elegir mi cara</button>
  <button class="link" onclick="penSalir()">Volver</button></section>
 
 <section id="jefe">
@@ -110,10 +118,10 @@ body.grande #gartic h2{font-size:22px}
  <div class="v" id="vGartic"><button class="link" onclick="pestana('vJuegos')">Volver a juegos</button><h2>Teléfono dibujado</h2>
   <label>Segundos por turno<input id="gSeg" type="number" min="20" max="600" value="90"></label>
   <label class="check"><input type="checkbox" id="gYo" checked> Yo también juego</label>
-  <button class="sec" onclick="gProbar()">Probar yo solo</button><button onclick="gEmpezar()">Empezar partida</button><button class="sec" onclick="gIr()">Ver partida</button><button class="sec" onclick="gTerminar()">Terminar partida</button></div>
+  <button class="sec" onclick="gProbar()">Probar yo solo</button><button onclick="gEmpezar()">Empezar partida</button><button class="sec solo-g" style="display:none" onclick="gIr()">Ver partida</button><button class="sec solo-g" style="display:none" onclick="gTerminar()">Terminar partida</button></div>
  <div class="v" id="vPen"><button class="link" onclick="pestana('vJuegos')">Volver a juegos</button><h2>Penaltis</h2>
   <label>Jugador 1<select id="pA"></select></label><label>Jugador 2<select id="pB"></select></label>
-  <button onclick="penEmpezar()">Empezar tanda</button><button class="sec" onclick="penProbar()">Probar yo solo</button><button class="sec" onclick="penVer()">Ver tanda</button><button class="sec" onclick="penTerminar()">Terminar tanda</button></div>
+  <button onclick="penEmpezar()">Empezar tanda</button><button class="sec" onclick="penProbar()">Probar yo solo</button><button class="sec solo-pen" style="display:none" onclick="penVer()">Ver tanda</button><button class="sec solo-pen" style="display:none" onclick="penTerminar()">Terminar tanda</button></div>
  <div class="v" id="vImpostor"><button class="link" onclick="pestana('vJuegos')">Volver a juegos</button><h2>Impostor</h2>
   <div class="carta" id="cartaJefe" onclick="ver()">Sin ronda</div>
   <label class="check"><input type="checkbox" id="juego"> Yo también juego</label>
@@ -141,7 +149,7 @@ try{ponTam(!!localStorage.getItem('grande'))}catch(e){}
 function ir(s){document.body.dataset.s=s;if(actual===s)return;$(actual).className='';$(s).className='on';actual=s}
 function modo(r){registrando=r;$('nombre').style.display=r?'':'none';$('olvido').style.display=r?'none':'';
  $('principal').textContent=r?'Crear cuenta':'Entrar';$('cambio').textContent=r?'Ya tengo cuenta':'Crear cuenta';$('aviso').textContent=''}
-function atras(){if(actual==='login'&&registrando){modo(false);return true}return false}
+function atras(){if(actual==='pen'){if($('chatGrande').classList.contains('on'))chatCerrar();else penSalir();return true}if(actual==='login'&&registrando){modo(false);return true}return false}
 function error(e){var m={'auth/invalid-email':'Ese correo no es válido','auth/email-already-in-use':'Ese correo ya tiene cuenta',
  'auth/weak-password':'La contraseña necesita 6 caracteres o más','auth/invalid-credential':'Correo o contraseña incorrectos',
  'auth/wrong-password':'Correo o contraseña incorrectos','auth/user-not-found':'Correo o contraseña incorrectos',
@@ -232,7 +240,7 @@ function lanzar(){var yo=auth.currentUser.uid,j=Object.keys(gente).filter(functi
 function terminar(){db.ref('cartas').remove().catch(sinPermiso)}
 function recibir(s){carta=s.val();visible=false;mostrar()}
 function ver(){if(carta){visible=!visible;mostrar()}}
-function mostrar(){var t=carta?(visible?carta.texto:'Toca para ver tu carta'):'';
+function mostrar(){ver2('.solo-i',!!carta);var t=carta?(visible?carta.texto:'Toca para ver tu carta'):'';
  $('cartaSala').textContent=t||'Espera a que el jefe lance un juego';$('cartaJefe').textContent=t||'No tienes carta'}
 
 if(!window.firebase||!firebase.auth||!firebase.database)$('estadoCarga').textContent='Sin conexión a internet';
@@ -322,7 +330,7 @@ if(auth)auth.onAuthStateChanged(function(u){gRefs.forEach(function(r){r.off()});
  var listo=false,ref=db.ref('usuarios/'+u.uid+'/estado');
  ref.on('value',function(s){if(s.val()!=='aceptado'||listo)return;listo=true;
   db.ref('jefe').get().then(function(j){gJefe=j.val()===u.uid;
-   gOir(db.ref('gartic/partida'),function(p){gReal=p.val();if(G&&G.prueba&&!(gReal&&gReal.orden.indexOf(u.uid)>=0))return;var antes=G;G=gReal;
+   gOir(db.ref('gartic/partida'),function(p){gReal=p.val();ver2('.solo-g',!!gReal);if(G&&G.prueba&&!(gReal&&gReal.orden.indexOf(u.uid)>=0))return;var antes=G;G=gReal;
     if(G&&G.orden.indexOf(u.uid)>=0&&(!antes||antes.id!==G.id))gIr();else if(actual==='gartic')gPintar();control()});
    if(gJefe)gOir(db.ref('gartic/cadenas'),function(c){gCad=c.val()||{};control()})})});gRefs.push(ref)});
 
@@ -342,7 +350,28 @@ function pPon(el,x,y){el.style.left=x;el.style.top=y}
 function pIds(n){var a=n%2===0?P.a:P.b;return{t:a,p:a===P.a?P.b:P.a}}
 function pNombre(id){return(P.nombres||{})[id]||'Jugador'}
 function pMarcador(g){[P.a,P.b].forEach(function(id,i){$('pM'+i).textContent=pNombre(id)+': '+g[i]})}
+function ver2(q,si){[].forEach.call(document.querySelectorAll(q),function(e){e.style.display=si?'':'none'})}
+function pJuego(){return !!P&&(P.a===pYo()||P.b===pYo())}
+function pMensajes(){var m=P&&!P.prueba&&(pDatos.chat||{})[P.id]||{};return Object.keys(m).sort().map(function(k){return m[k]})}
+function pLineas(el,l){el.textContent='';l.forEach(function(x){var d=document.createElement('div'),b=document.createElement('b');b.textContent=x.n+': ';d.appendChild(b);d.appendChild(document.createTextNode(x.m));el.appendChild(d)})}
+// enseña solo lo que tiene sentido según seas jugador o espectador
+function pRol(){
+ if(!auth.currentUser)return;
+ var soy=pJuego(),m=pMensajes();
+ ver2('.solo-pen',!!pReal);
+ var e=$('penEntrar');e.style.display=pReal?'':'none';
+ e.textContent=pReal&&(pReal.a===pYo()||pReal.b===pYo())?'⚽ Mi tanda':'👀 Ver penaltis';
+ $('pElegir').style.display=soy&&!pCalc().fin?'':'none';
+ $('chatMini').style.visibility=P&&!P.prueba?'':'hidden';
+ if(m.length)pLineas($('chatMini'),m.slice(-3));else $('chatMini').textContent=soy?'💬 Chat del público':'💬 Toca para chatear';
+ var l=$('chatLista'),abajo=l.scrollHeight-l.scrollTop-l.clientHeight<40;pLineas(l,m);if(abajo)l.scrollTop=l.scrollHeight;
+ if(soy||!P||P.prueba)chatCerrar()}
+function chatAbrir(){if(!P||P.prueba||pJuego())return;$('chatGrande').classList.add('on');var l=$('chatLista');l.scrollTop=l.scrollHeight}
+function chatCerrar(){$('chatGrande').classList.remove('on')}
+function chatEnviar(){var t=$('chatTexto').value.trim();if(!t||!P||P.prueba||pJuego())return;$('chatTexto').value='';
+ db.ref('penaltis/chat/'+P.id).push({uid:pYo(),n:(yoDatos.nombre||'Jugador').slice(0,14),m:t.slice(0,120)}).catch(function(x){$('chatTexto').value=t;pError(x)})}
 function pPintar(){
+ pRol();
  if(actual!=='pen'||pPausa)return;
  if(!P){$('pM0').textContent=$('pM1').textContent='';$('pTexto').textContent='No hay tanda';$('pBotones').style.display='none';return}
  var c=pCalc();
@@ -371,17 +400,17 @@ function penCara(i){var f=i.files[0];i.value='';if(!f)return;var img=new Image()
   var d=c.toDataURL('image/jpeg',.7);
   if(P&&P.prueba){pLocal.cara=d;pPintar()}else db.ref('penaltis/caras/'+pYo()).set(d).catch(pError)};
  img.onerror=function(){alert('No se pudo leer esa foto')};img.src=url}
-function penVer(){clearTimeout(pPausa);pPausa=null;pVistos=-1;ir('pen');$('pTit').textContent='Penaltis';pPintar()}
+function penVer(){clearTimeout(pPausa);pPausa=null;pVistos=-1;chatCerrar();ir('pen');$('pTit').textContent='Penaltis';pPintar()}
 function penAbrir(){var ids=Object.keys(gente).filter(function(id){return gente[id].estado==='aceptado'&&id!==pYo()});ids.unshift(pYo());
  ['pA','pB'].forEach(function(s,i){var sel=$(s),antes=sel.value;sel.textContent='';ids.forEach(function(id){var o=document.createElement('option');o.value=id;
   o.textContent=id===pYo()?'Yo':(gente[id].nombre||'Jugador')+(gente[id].conectado?'':' (no conectado)');sel.appendChild(o)});
   sel.value=ids.indexOf(antes)>=0?antes:ids[i]||ids[0]});pestana('vPen')}
 function penEmpezar(){var a=$('pA').value,b=$('pB').value;if(a===b){alert('Elige dos jugadores distintos');return}
  var n={};[a,b].forEach(function(id){n[id]=(gente[id]||yoDatos||{}).nombre||'Jugador'});
- db.ref('penaltis/tiros').remove().then(function(){return db.ref('penaltis/partida').set({id:Date.now(),a:a,b:b,nombres:n})}).then(function(){if(a===pYo()||b===pYo())penVer()},pError)}
+ db.ref('penaltis/chat').remove().then(function(){return db.ref('penaltis/tiros').remove()}).then(function(){return db.ref('penaltis/partida').set({id:Date.now(),a:a,b:b,nombres:n})}).then(function(){if(a===pYo()||b===pYo())penVer()},pError)}
 function penTerminar(){db.ref('penaltis/partida').remove().catch(pError)}
 function penProbar(){var n={cpu:'Máquina'};n[pYo()]='Tú';pLocal.tiros={};P={prueba:true,id:'x'+Date.now(),a:pYo(),b:'cpu',nombres:n};penVer()}
-function penSalir(){clearTimeout(pPausa);pPausa=null;if(P&&P.prueba){P=pReal;pVistos=-1}ir(pJefe?'jefe':'sala')}
+function penSalir(){clearTimeout(pPausa);pPausa=null;if(P&&P.prueba){P=pReal;pVistos=-1}ir(pJefe?'jefe':'sala');pRol()}
 if(auth)auth.onAuthStateChanged(function(u){if(pRef){pRef.off();pRef=null}P=pReal=null;pDatos={};pJefe=false;clearTimeout(pPausa);pPausa=null;if(!u)return;
  var est=db.ref('usuarios/'+u.uid+'/estado'),listo=false;gRefs.push(est);
  est.on('value',function(s){if(s.val()!=='aceptado'||listo)return;listo=true;
