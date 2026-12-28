@@ -100,6 +100,7 @@ body.chat-abierto #act,body.chat-abierto #tam{display:none!important}
 .tema{display:flex;align-items:center;gap:12px;text-align:left}
 .tema i{width:26px;height:26px;border-radius:50%!important;border:2px solid #888;flex:none}
 #temas{display:none;flex-direction:column;gap:10px}#temas.on{display:flex}
+#funciones{display:none;flex-direction:column;gap:10px}#funciones.on{display:flex}
 </style></head><body>
 <button id="act" onclick="location.replace('https://errbuenoderto.github.io/Ludogames/index.html?v='+Date.now())">↻ Actualizar</button>
 <script>try{var t=localStorage.getItem('tema');if(t)document.documentElement.dataset.tema=t}catch(e){}</script>
@@ -127,6 +128,13 @@ body.chat-abierto #act,body.chat-abierto #tam{display:none!important}
  <button class="sec" onclick="$('archivo').click()">Elegir foto de la galería</button>
  <input id="miNombre" maxlength="14" placeholder="Tu nombre"><button onclick="guardarNombre()">Guardar nombre</button>
  <div class="aviso" id="avisoPerfil"></div>
+ <button class="sec" id="bFun" style="display:none" onclick="$('funciones').classList.toggle('on')">🔧 Probar funciones del móvil</button>
+ <div id="funciones"><p class="c" id="fEstado"></p><video id="fVideo" autoplay playsinline muted style="display:none;width:100%;border-radius:14px"></video>
+  <button class="sec" onclick="movil('vibrar',500)">Vibrar</button><button class="sec" onclick="fSonido()">Sonido</button>
+  <button class="sec" onclick="fMedio({video:{facingMode:'user'}})">Cámara</button><button class="sec" onclick="fMedio({audio:true})">Micrófono</button>
+  <button class="sec" onclick="fCambia(this,'pantallaEncendida')">Pantalla siempre encendida</button><button class="sec" onclick="fCambia(this,'pantallaCompleta')">Pantalla completa</button>
+  <button class="sec" onclick="fCambia(this,'horizontal')">Girar a horizontal</button><button class="sec" onclick="movil('compartir','¡Juega conmigo a LudoGames!')">Compartir texto</button>
+  <button class="sec" onclick="movil('guardarImagen',LOGO)">Guardar imagen</button><button class="sec" onclick="movil('compartirImagen',LOGO)">Compartir imagen</button></div>
  <button class="sec" onclick="$('temas').classList.toggle('on')">🎨 Apariencia</button><div id="temas"></div><button class="link" onclick="ir(volver)">Volver</button></section>
 
 <section id="gartic"><h2 class="c" id="gTit"></h2><div class="c" id="gReloj"></div>
@@ -189,6 +197,7 @@ try{ponTam(!!localStorage.getItem('grande'))}catch(e){}
 function ir(s){document.body.dataset.s=s;if(actual===s)return;$(actual).className='';$(s).className='on';actual=s}
 function modo(r){registrando=r;$('nombre').style.display=r?'':'none';$('olvido').style.display=r?'none':'';
  $('principal').textContent=r?'Crear cuenta':'Entrar';$('cambio').textContent=r?'Ya tengo cuenta':'Crear cuenta';$('aviso').textContent=''}
+function capturas(si){if(window.Android&&Android.capturas)Android.capturas(!!si)}
 function atras(){if(actual==='pen'){if($('chatGrande').classList.contains('on'))chatCerrar();else penSalir();return true}if(actual==='login'&&registrando){modo(false);return true}return false}
 function error(e){var m={'auth/invalid-email':'Ese correo no es válido','auth/email-already-in-use':'Ese correo ya tiene cuenta',
  'auth/weak-password':'La contraseña necesita 6 caracteres o más','auth/invalid-credential':'Correo o contraseña incorrectos',
@@ -221,6 +230,7 @@ function entrar(u){
  }).then(function(){
   if(auth.currentUser!==u&&(!auth.currentUser||auth.currentUser.uid!==u.uid))return;
   escuchar(db.ref('.info/connected'),function(s){if(s.val()){var c=yo.child('conectado');c.onDisconnect().set(false);c.set(true).catch(function(){})}});
+  capturas(soyJefe);
   if(soyJefe){ir('jefe');escuchar(db.ref('usuarios'),pintar);
    escuchar(db.ref('palabras'),lista,sinPermiso);escuchar(db.ref('cartas/'+u.uid),recibir,sinPermiso);return}
   escuchar(yo,function(s){var d=s.val()||{};$('hola').textContent='Hola, '+(d.nombre||'');
@@ -254,7 +264,7 @@ var yoDatos={},gente={},palabras=[],carta=null,visible=false,volver='sala';
 function pestana(id){['vJuegos','vImpostor','vJugadores','vGartic','vPen'].forEach(function(k){$(k).className='v'+(k===id?' ver':'')});
  $('bvJuegos').className=id==='vJugadores'?'':'ver';$('bvJugadores').className=id==='vJugadores'?'ver':'';scrollTo(0,0)}
 function sinPermiso(){$('avisoJefe').textContent='Faltan las reglas nuevas en Firebase';$('cartaSala').textContent='Faltan las reglas nuevas en Firebase'}
-function abrirPerfil(){volver=actual;$('miNombre').value=yoDatos.nombre||'';$('miFoto').src=yoDatos.foto||LOGO;$('avisoPerfil').textContent='';ir('perfil')}
+function abrirPerfil(){$('bFun').style.display=volver==='jefe'||actual==='jefe'?'':'none';$('funciones').classList.remove('on');volver=actual;$('miNombre').value=yoDatos.nombre||'';$('miFoto').src=yoDatos.foto||LOGO;$('avisoPerfil').textContent='';ir('perfil')}
 function guardar(campo,valor,ok){db.ref('usuarios/'+auth.currentUser.uid+'/'+campo).set(valor).then(function(){$('avisoPerfil').textContent=ok},function(e){$('avisoPerfil').textContent=error(e)})}
 function guardarNombre(){var n=$('miNombre').value.trim();if(n)guardar('nombre',n,'Nombre guardado')}
 function foto(i){var f=i.files[0];if(!f)return;var img=new Image(),url=URL.createObjectURL(f);
@@ -289,7 +299,7 @@ else{
   databaseURL:"https://ludogames-6a0a9-default-rtdb.europe-west1.firebasedatabase.app",projectId:"ludogames-6a0a9",
   appId:"1:936557958229:web:22fd66c5dc89cfa3b7b0dc"});
  auth=firebase.auth();db=firebase.database();
- auth.onAuthStateChanged(function(u){parar();if(u){ir('carga');$('estadoCarga').textContent='Entrando…';entrar(u)}else{$('clave').value='';modo(false);ir('login')}})
+ auth.onAuthStateChanged(function(u){parar();if(u){ir('carga');$('estadoCarga').textContent='Entrando…';entrar(u)}else{capturas(false);$('clave').value='';modo(false);ir('login')}})
 }
 
 // Teléfono dibujado
@@ -508,4 +518,13 @@ function pintaTemas(){var act=document.documentElement.dataset.tema||'';$('temas
  TEMAS.forEach(function(x){var b=document.createElement('button'),i=document.createElement('i');b.className='sec tema';i.style.background=x[2];
   b.appendChild(i);b.appendChild(document.createTextNode(x[1]+(x[0]===act?'  ✓':'')));b.onclick=function(){ponTema(x[0])};$('temas').appendChild(b)})}
 pintaTemas();
+
+// Funciones del movil (solo dentro de la app)
+function movil(f,v){if(window.Android&&Android[f]){Android[f](v);return true}$('fEstado').textContent='Solo funciona en la última app instalada';return false}
+function fCambia(b,f){var si=b.dataset.si!=='1';if(movil(f,si)){b.dataset.si=si?'1':'';b.className=si?'':'sec'}}
+function fSonido(){try{var a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);g.gain.value=.3;o.frequency.value=660;o.start();o.stop(a.currentTime+.4)}catch(e){$('fEstado').textContent='Sin sonido'}}
+function fMedio(q){if(!navigator.mediaDevices){$('fEstado').textContent='No disponible';return}
+ navigator.mediaDevices.getUserMedia(q).then(function(s){var v=$('fVideo');$('fEstado').textContent=q.video?'La cámara funciona':'El micrófono funciona';
+  if(q.video){v.style.display='';v.srcObject=s}setTimeout(function(){s.getTracks().forEach(function(t){t.stop()});v.style.display='none'},4000)},
+  function(e){$('fEstado').textContent='No se pudo: '+e.name})}
 </script></body></html>
