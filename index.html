@@ -3,22 +3,22 @@
 <title>LudoGames</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
 <style>
-:root{--fondo:#FFF6E5;--tinta:#1F1A3D;--rojo:#EF4444;--azul:#2563EB;--verde:#16A34A;--amarillo:#FACC15}
+:root{--carta:#fff;--fuente:'Baloo 2',sans-serif;--fondo:#FFF6E5;--tinta:#1F1A3D;--rojo:#EF4444;--azul:#2563EB;--verde:#16A34A;--amarillo:#FACC15}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{background:var(--fondo);color:var(--tinta);font-family:'Baloo 2',sans-serif;font-size:17px}
+body{background:var(--fondo);color:var(--tinta);font-family:var(--fuente);font-size:17px}
 section{display:none;flex-direction:column;gap:14px;min-height:100vh;padding:58px 20px 28px;max-width:460px;margin:auto}
 section.on{display:flex}#jefe{padding-bottom:110px}
 .v{display:none;flex-direction:column;gap:14px}.v.ver{display:flex}
 .logo{display:block;width:50%;max-width:190px;margin:4px auto;border-radius:24%;border:4px solid var(--tinta);box-shadow:0 7px 0 var(--tinta)}
 h2{font-size:32px;font-weight:800;line-height:1.1}h3{font-size:20px;font-weight:800;margin-top:10px}p{line-height:1.4}.c{text-align:center}
-input{width:100%;padding:13px 16px;border-radius:14px;border:3px solid var(--tinta);background:#fff;color:var(--tinta);font:18px 'Baloo 2',sans-serif}
-button{width:100%;padding:12px;border:3px solid var(--tinta);border-radius:14px;background:var(--azul);color:#fff;font:800 18px 'Baloo 2',sans-serif;box-shadow:0 4px 0 var(--tinta)}
+input{width:100%;padding:13px 16px;border-radius:14px;border:3px solid var(--tinta);background:var(--carta);color:var(--tinta);font:18px var(--fuente)}
+button{width:100%;padding:12px;border:3px solid var(--tinta);border-radius:14px;background:var(--azul);color:#fff;font:800 18px var(--fuente);box-shadow:0 4px 0 var(--tinta)}
 button:active{transform:translateY(4px);box-shadow:none}button:disabled{opacity:.5}
 button:focus-visible,input:focus{outline:4px solid var(--amarillo)}
-button.sec{background:#fff;color:var(--tinta)}
+button.sec{background:var(--carta);color:var(--tinta)}
 button.link{background:none;border:0;box-shadow:none;color:var(--tinta);text-decoration:underline;font-weight:500;font-size:16px}
 .aviso{min-height:22px;text-align:center;color:#B91C1C;font-weight:800}
-.fila{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--tinta);border-radius:14px;padding:8px 12px}
+.fila{display:flex;align-items:center;gap:10px;background:var(--carta);border:2px solid var(--tinta);border-radius:14px;padding:8px 12px}
 .fila b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fila button{width:auto;padding:5px 11px;font-size:15px;box-shadow:none}
 .punto{width:12px;height:12px;border-radius:50%;background:#B8B2C8;flex:none}.punto.on{background:var(--verde)}
@@ -26,24 +26,24 @@ button.link{background:none;border:0;box-shadow:none;color:var(--tinta);text-dec
 #miFoto{width:130px;height:130px;border-radius:50%;object-fit:cover;margin:auto;border:4px solid var(--tinta)}
 .lista{display:flex;flex-direction:column;gap:8px}.vacio{opacity:.6}
 .juegos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.juego{aspect-ratio:3/4;border-radius:18px;display:flex;align-items:flex-end;justify-content:center;padding:14px;font:800 22px 'Baloo 2',sans-serif}
+.juego{aspect-ratio:3/4;border-radius:18px;display:flex;align-items:flex-end;justify-content:center;padding:14px;font:800 22px var(--fuente)}
 button.juego{background:var(--rojo)}
 div.juego{border:3px dashed #9A93AE;color:#6B6485;align-items:center;font-size:17px}
 .carta{border:3px solid var(--tinta);border-radius:18px;background:var(--amarillo);box-shadow:0 5px 0 var(--tinta);padding:26px 16px;text-align:center;font-size:28px;font-weight:800;overflow-wrap:anywhere}
 .check{display:flex;gap:10px;align-items:center}.check input{width:24px;height:24px;flex:none}
-.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 12px 16px;background:#fff;border-top:3px solid var(--tinta)}
-.tabs button{font-size:15px;padding:9px 4px;background:#fff;color:var(--tinta);box-shadow:none}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 12px 16px;background:var(--carta);border-top:3px solid var(--tinta)}
+.tabs button{font-size:15px;padding:9px 4px;background:var(--carta);color:var(--tinta);box-shadow:none}
 .tabs button.ver{background:var(--tinta);color:#fff}
-#act{position:fixed;top:8px;right:8px;width:auto;padding:4px 10px;font-size:14px;background:#fff;color:var(--tinta);z-index:9}
-#lienzo{width:100%;touch-action:none;background:#fff;border:3px solid var(--tinta);border-radius:14px}
+#act{position:fixed;top:8px;right:8px;width:auto;padding:4px 10px;font-size:14px;background:var(--carta);color:var(--tinta);z-index:9}
+#lienzo{width:100%;touch-action:none;background:#FFFFFF;border:3px solid var(--tinta);border-radius:14px}
 #gPinta{display:flex;flex-direction:column;gap:8px}.barra{display:flex;gap:6px;align-items:center}.barra button{font-size:14px;padding:6px}
 .barra input[type=color]{width:52px;height:44px;padding:2px;flex:none}.dib{width:100%;border:3px solid var(--tinta);border-radius:14px}
-select{width:100%;padding:11px;border-radius:14px;border:3px solid var(--tinta);background:#fff;font:18px 'Baloo 2',sans-serif;color:var(--tinta)}
-.marcador{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:20px}.marcador div{flex:1;text-align:center;background:#fff;border:3px solid var(--tinta);border-radius:14px;padding:6px;overflow:hidden}
+select{width:100%;padding:11px;border-radius:14px;border:3px solid var(--tinta);background:var(--carta);font:18px var(--fuente);color:var(--tinta)}
+.marcador{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:20px}.marcador div{flex:1;text-align:center;background:var(--carta);border:3px solid var(--tinta);border-radius:14px;padding:6px;overflow:hidden}
 .campo{position:relative;height:300px;background:var(--verde);border:3px solid var(--tinta);border-radius:18px;overflow:hidden}
 .porteria{position:absolute;left:6%;right:6%;top:6%;height:47%;border:7px solid #fff;border-bottom:0;background:repeating-linear-gradient(45deg,transparent 0 12px,#ffffff44 12px 14px)}
 .pcara,.balon{position:absolute;transform:translate(-50%,-50%);transition:left .5s,top .5s}
-.pcara{width:78px;height:78px;border-radius:50%;border:4px solid var(--tinta);background:#fff center/cover;display:flex;align-items:center;justify-content:center;font-size:40px}
+.pcara{width:78px;height:78px;border-radius:50%;border:4px solid var(--tinta);background:var(--carta) center/cover;display:flex;align-items:center;justify-content:center;font-size:40px}
 .balon{font-size:40px;line-height:1}
 #tam{display:none;position:fixed;top:8px;left:8px;width:auto;padding:4px 12px;font-size:14px;background:var(--amarillo);color:var(--tinta);z-index:9}
 body[data-s=pen] #tam,body[data-s=gartic] #tam{display:block}
@@ -59,10 +59,10 @@ body.grande #pen>button.link{padding:0}
 body.grande #gartic{max-width:none;padding:46px 4px 8px;gap:6px}
 body.grande #gartic h2{font-size:22px}
 .pcab{display:flex;gap:8px;align-items:center;justify-content:space-between}.pcab h2{font-size:24px!important;flex:1}
-#chatMini{width:48%;height:78px;flex:none;overflow:hidden;background:#fff;border:3px solid var(--tinta);border-radius:12px;padding:3px 8px;font-size:13px;line-height:1.3;display:flex;flex-direction:column;justify-content:flex-end}
+#chatMini{width:48%;height:78px;flex:none;overflow:hidden;background:var(--carta);border:3px solid var(--tinta);border-radius:12px;padding:3px 8px;font-size:13px;line-height:1.3;display:flex;flex-direction:column;justify-content:flex-end}
 #chatMini div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
 #chatGrande{display:none;position:fixed;inset:0;z-index:20;background:var(--fondo);flex-direction:column;gap:8px;padding:12px}
-#chatGrande.on{display:flex}#chatLista{flex:1;overflow-y:auto;background:#fff;border:3px solid var(--tinta);border-radius:14px;padding:10px;overflow-wrap:anywhere}
+#chatGrande.on{display:flex}#chatLista{flex:1;overflow-y:auto;background:var(--carta);border:3px solid var(--tinta);border-radius:14px;padding:10px;overflow-wrap:anywhere}
 #chatGrande .barra button{width:auto;padding:12px}
 #sim{display:none;position:fixed;inset:0;z-index:30;background:var(--fondo);flex-direction:column;gap:14px;padding:30px 20px;justify-content:center}#sim.on{display:flex}
 #chatMini{width:60%;height:112px;font-size:14px}
@@ -78,8 +78,31 @@ body #pen.chateando #chatLista{min-height:0;padding:6px 10px}
 body #pen.chateando #chatGrande input{padding:7px 12px}
 body #pen.chateando #chatGrande .barra button{padding:8px 12px;font-size:16px}
 body.chat-abierto #act,body.chat-abierto #tam{display:none!important}
+
+/* ---- apariencias ---- */
+[data-tema=neon]{--fondo:#0D0914;--tinta:#F3E8FF;--carta:#1B1228;--azul:#A21CF0;--rojo:#DB2777;--verde:#0E9F6E;--amarillo:#3B1466}
+[data-tema=oscuro]{--fondo:#111418;--tinta:#E8EAED;--carta:#1E232A;--azul:#3B6FE0;--rojo:#C94A4A;--verde:#2F8F5B;--amarillo:#2C333D;--fuente:sans-serif}
+[data-tema=retro]{--fondo:#000000;--tinta:#39FF6A;--carta:#0B140B;--azul:#0033CC;--rojo:#B3003C;--verde:#00661F;--amarillo:#332B00;--fuente:monospace}
+[data-tema=pastel]{--fondo:#FDF0F6;--tinta:#5B4B6E;--carta:#FFFFFF;--azul:#7FA7F0;--rojo:#F28AA5;--verde:#6CC5A0;--amarillo:#FFE7A3}
+[data-tema=neon] button,[data-tema=neon] .carta,[data-tema=neon] .logo{box-shadow:0 0 14px #B026FF88}
+[data-tema=neon] button,[data-tema=neon] input,[data-tema=neon] select,[data-tema=neon] .carta,[data-tema=neon] .fila,[data-tema=neon] .campo,[data-tema=neon] #chatMini,[data-tema=neon] #chatLista,[data-tema=neon] .marcador div{border-color:#B026FF}
+[data-tema=oscuro] button,[data-tema=oscuro] input,[data-tema=oscuro] select,[data-tema=oscuro] .carta,[data-tema=oscuro] .fila,[data-tema=oscuro] .campo,[data-tema=oscuro] .logo,[data-tema=oscuro] #chatMini,[data-tema=oscuro] #chatLista,[data-tema=oscuro] .marcador div{border-width:1px;border-color:#3A424E;box-shadow:none}
+[data-tema=retro] *{border-radius:0!important}
+[data-tema=retro] button,[data-tema=retro] .carta,[data-tema=retro] .logo{box-shadow:4px 4px 0 #FF2BD6}
+[data-tema=retro] button{text-transform:uppercase}
+[data-tema=pastel] button,[data-tema=pastel] input,[data-tema=pastel] select,[data-tema=pastel] .carta,[data-tema=pastel] .fila,[data-tema=pastel] .campo,[data-tema=pastel] .logo,[data-tema=pastel] #chatMini,[data-tema=pastel] #chatLista,[data-tema=pastel] .marcador div{border-width:2px;border-color:#E5CFE0;border-radius:26px;box-shadow:0 4px 12px #5B4B6E22}
+[data-tema] button.link{border:0;box-shadow:none}
+[data-tema] .tabs button{box-shadow:none}
+[data-tema=neon] .tabs button.ver,[data-tema=oscuro] .tabs button.ver,[data-tema=retro] .tabs button.ver{background:var(--azul);color:#fff}
+[data-tema=neon] .aviso,[data-tema=oscuro] .aviso,[data-tema=retro] .aviso{color:#FF8F8F}
+[data-tema=neon] div.juego,[data-tema=oscuro] div.juego,[data-tema=retro] div.juego{color:var(--tinta)}
+[data-tema] #tam{background:#FACC15;color:#1F1A3D}
+.tema{display:flex;align-items:center;gap:12px;text-align:left}
+.tema i{width:26px;height:26px;border-radius:50%!important;border:2px solid #888;flex:none}
+#temas{display:none;flex-direction:column;gap:10px}#temas.on{display:flex}
 </style></head><body>
 <button id="act" onclick="location.replace('https://errbuenoderto.github.io/Ludogames/index.html?v='+Date.now())">↻ Actualizar</button>
+<script>try{var t=localStorage.getItem('tema');if(t)document.documentElement.dataset.tema=t}catch(e){}</script>
 <button id="tam" onclick="cambiarTam()">⛶ Grande</button>
 <div id="sim"><h2 class="c" id="simTit"></h2><div class="carta" id="simCarta" style="display:none"></div>
  <button id="simJugar">Jugar</button><button class="sec" id="simMirar">Mirar (espectador)</button><button class="link" onclick="simCerrar()">Volver</button></div>
@@ -103,7 +126,8 @@ body.chat-abierto #act,body.chat-abierto #tam{display:none!important}
  <input type="file" id="archivo" accept="image/*" style="display:none" onchange="foto(this)">
  <button class="sec" onclick="$('archivo').click()">Elegir foto de la galería</button>
  <input id="miNombre" maxlength="14" placeholder="Tu nombre"><button onclick="guardarNombre()">Guardar nombre</button>
- <div class="aviso" id="avisoPerfil"></div><button class="link" onclick="ir(volver)">Volver</button></section>
+ <div class="aviso" id="avisoPerfil"></div>
+ <button class="sec" onclick="$('temas').classList.toggle('on')">🎨 Apariencia</button><div id="temas"></div><button class="link" onclick="ir(volver)">Volver</button></section>
 
 <section id="gartic"><h2 class="c" id="gTit"></h2><div class="c" id="gReloj"></div>
  <div class="carta" id="gPista"></div><img class="dib" id="gVer" alt="Dibujo recibido">
@@ -475,4 +499,13 @@ function simGartic(juego){
  G={prueba:true,id:'s'+Date.now(),orden:['b1','b2','b3'],nombres:n,ronda:0,seg:90};gIr();
  simT.push(setInterval(function(){if(G&&G.prueba&&G.ronda<3){G.ronda++;gPintar()}else simParar()},3000))}
 if(auth)auth.onAuthStateChanged(function(){simParar();simCerrar()});
+
+var TEMAS=[['','Clásico','linear-gradient(135deg,#FFF6E5 50%,#2563EB 50%)'],['neon','Neón','linear-gradient(135deg,#0D0914 50%,#B026FF 50%)'],
+ ['oscuro','Oscuro','linear-gradient(135deg,#111418 50%,#3B6FE0 50%)'],['retro','Retro arcade','linear-gradient(135deg,#000 50%,#39FF6A 50%)'],['pastel','Pastel','linear-gradient(135deg,#FDF0F6 50%,#F28AA5 50%)']];
+function ponTema(t){if(t)document.documentElement.dataset.tema=t;else delete document.documentElement.dataset.tema;
+ try{localStorage.setItem('tema',t)}catch(e){}pintaTemas()}
+function pintaTemas(){var act=document.documentElement.dataset.tema||'';$('temas').textContent='';
+ TEMAS.forEach(function(x){var b=document.createElement('button'),i=document.createElement('i');b.className='sec tema';i.style.background=x[2];
+  b.appendChild(i);b.appendChild(document.createTextNode(x[1]+(x[0]===act?'  ✓':'')));b.onclick=function(){ponTema(x[0])};$('temas').appendChild(b)})}
+pintaTemas();
 </script></body></html>
