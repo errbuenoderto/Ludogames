@@ -38,6 +38,13 @@ div.juego{border:3px dashed #9A93AE;color:#6B6485;align-items:center;font-size:1
 #lienzo{width:100%;touch-action:none;background:#fff;border:3px solid var(--tinta);border-radius:14px}
 #gPinta{display:flex;flex-direction:column;gap:8px}.barra{display:flex;gap:6px;align-items:center}.barra button{font-size:14px;padding:6px}
 .barra input[type=color]{width:52px;height:44px;padding:2px;flex:none}.dib{width:100%;border:3px solid var(--tinta);border-radius:14px}
+select{width:100%;padding:11px;border-radius:14px;border:3px solid var(--tinta);background:#fff;font:18px 'Baloo 2',sans-serif;color:var(--tinta)}
+.marcador{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:20px}.marcador div{flex:1;text-align:center;background:#fff;border:3px solid var(--tinta);border-radius:14px;padding:6px;overflow:hidden}
+.campo{position:relative;height:300px;background:var(--verde);border:3px solid var(--tinta);border-radius:18px;overflow:hidden}
+.porteria{position:absolute;left:6%;right:6%;top:18px;height:140px;border:7px solid #fff;border-bottom:0;background:repeating-linear-gradient(45deg,transparent 0 12px,#ffffff44 12px 14px)}
+.pcara,.balon{position:absolute;transform:translate(-50%,-50%);transition:left .5s,top .5s}
+.pcara{width:78px;height:78px;border-radius:50%;border:4px solid var(--tinta);background:#fff center/cover;display:flex;align-items:center;justify-content:center;font-size:40px}
+.balon{font-size:40px;line-height:1}
 </style></head><body>
 <button id="act" onclick="location.replace('https://errbuenoderto.github.io/Ludogames/index.html?v='+Date.now())">↻ Actualizar</button>
 <section id="carga" class="on"><img class="logo" alt="LudoGames" data-logo><p class="c" id="estadoCarga">Conectando…</p><button class="sec" onclick="location.reload()">Reintentar</button></section>
@@ -73,14 +80,26 @@ div.juego{border:3px dashed #9A93AE;color:#6B6485;align-items:center;font-size:1
  <button id="gEnviar" onclick="gMandar()">Enviar</button><div class="lista" id="album"></div>
  <button class="link" onclick="gSalir()">Volver</button></section>
 
+<section id="pen"><h2 class="c" id="pTit">Penaltis</h2>
+ <div class="marcador"><div id="pM0"></div><div id="pM1"></div></div>
+ <div class="campo"><div class="porteria"></div><div class="pcara" id="pPortero"></div><div class="pcara" id="pTirador"></div><div class="balon" id="pBalon">⚽</div></div>
+ <div class="carta" id="pTexto"></div>
+ <div class="barra" id="pBotones"><button onclick="penElegir('izq')">Izquierda</button><button onclick="penElegir('cen')">Centro</button><button onclick="penElegir('der')">Derecha</button></div>
+ <input type="file" id="pFile" accept="image/*" style="display:none" onchange="penCara(this)">
+ <button class="sec" onclick="$('pFile').click()">Elegir mi cara</button>
+ <button class="link" onclick="penSalir()">Volver</button></section>
+
 <section id="jefe">
  <div class="aviso" id="avisoJefe"></div>
  <div class="v ver" id="vJuegos"><h2>Juegos</h2><div class="juegos">
-  <button class="juego" onclick="pestana('vImpostor')">Impostor</button><button class="juego" style="background:var(--verde)" onclick="pestana('vGartic')">Teléfono dibujado</button><div class="juego">Próximamente</div><div class="juego">Próximamente</div></div></div>
+  <button class="juego" onclick="pestana('vImpostor')">Impostor</button><button class="juego" style="background:var(--verde)" onclick="pestana('vGartic')">Teléfono dibujado</button><button class="juego" style="background:var(--azul)" onclick="penAbrir()">Penaltis</button><div class="juego">Próximamente</div></div></div>
  <div class="v" id="vGartic"><button class="link" onclick="pestana('vJuegos')">Volver a juegos</button><h2>Teléfono dibujado</h2>
   <label>Segundos por turno<input id="gSeg" type="number" min="20" max="600" value="90"></label>
   <label class="check"><input type="checkbox" id="gYo" checked> Yo también juego</label>
   <button class="sec" onclick="gProbar()">Probar yo solo</button><button onclick="gEmpezar()">Empezar partida</button><button class="sec" onclick="gIr()">Ver partida</button><button class="sec" onclick="gTerminar()">Terminar partida</button></div>
+ <div class="v" id="vPen"><button class="link" onclick="pestana('vJuegos')">Volver a juegos</button><h2>Penaltis</h2>
+  <label>Jugador 1<select id="pA"></select></label><label>Jugador 2<select id="pB"></select></label>
+  <button onclick="penEmpezar()">Empezar tanda</button><button class="sec" onclick="penProbar()">Probar yo solo</button><button class="sec" onclick="penVer()">Ver tanda</button><button class="sec" onclick="penTerminar()">Terminar tanda</button></div>
  <div class="v" id="vImpostor"><button class="link" onclick="pestana('vJuegos')">Volver a juegos</button><h2>Impostor</h2>
   <div class="carta" id="cartaJefe" onclick="ver()">Sin ronda</div>
   <label class="check"><input type="checkbox" id="juego"> Yo también juego</label>
@@ -141,7 +160,7 @@ function entrar(u){
    escuchar(db.ref('palabras'),lista,sinPermiso);escuchar(db.ref('cartas/'+u.uid),recibir,sinPermiso);return}
   escuchar(yo,function(s){var d=s.val()||{};$('hola').textContent='Hola, '+(d.nombre||'');
    yoDatos=d;var s2=d.estado==='aceptado'?'sala':d.estado==='echado'?'fuera':'espera';
-   if(!((actual==='perfil'||actual==='gartic')&&s2==='sala'))ir(s2)});
+   if(!((actual==='perfil'||actual==='gartic'||actual==='pen')&&s2==='sala'))ir(s2)});
   escuchar(db.ref('cartas/'+u.uid),recibir,sinPermiso)
  }).catch(fallo)
 }
@@ -167,7 +186,7 @@ function pintar(s){
 }
 
 var yoDatos={},gente={},palabras=[],carta=null,visible=false,volver='sala';
-function pestana(id){['vJuegos','vImpostor','vJugadores','vGartic'].forEach(function(k){$(k).className='v'+(k===id?' ver':'')});
+function pestana(id){['vJuegos','vImpostor','vJugadores','vGartic','vPen'].forEach(function(k){$(k).className='v'+(k===id?' ver':'')});
  $('bvJuegos').className=id==='vJugadores'?'':'ver';$('bvJugadores').className=id==='vJugadores'?'ver':'';scrollTo(0,0)}
 function sinPermiso(){$('avisoJefe').textContent='Faltan las reglas nuevas en Firebase';$('cartaSala').textContent='Faltan las reglas nuevas en Firebase'}
 function abrirPerfil(){volver=actual;$('miNombre').value=yoDatos.nombre||'';$('miFoto').src=yoDatos.foto||LOGO;$('avisoPerfil').textContent='';ir('perfil')}
@@ -289,4 +308,68 @@ if(auth)auth.onAuthStateChanged(function(u){gRefs.forEach(function(r){r.off()});
    gOir(db.ref('gartic/partida'),function(p){gReal=p.val();if(G&&G.prueba&&!(gReal&&gReal.orden.indexOf(u.uid)>=0))return;var antes=G;G=gReal;
     if(G&&G.orden.indexOf(u.uid)>=0&&(!antes||antes.id!==G.id))gIr();else if(actual==='gartic')gPintar();control()});
    if(gJefe)gOir(db.ref('gartic/cadenas'),function(c){gCad=c.val()||{};control()})})});gRefs.push(ref)});
+
+// Penaltis: el turno n lo tira a (par) o b (impar); el otro es el portero
+var P=null,pReal=null,pDatos={},pLocal={tiros:{},cara:null},pVistos=-1,pPausa=null,pJefe=false,pRef=null;
+var POS={izq:'22%',cen:'50%',der:'78%'};
+function pYo(){return auth.currentUser.uid}
+function pTiros(){return P.prueba?pLocal.tiros:((pDatos.tiros||{})[P.id]||{})}
+function pCalc(){var t=pTiros(),g=[0,0],n=0,fin=false;
+ while(!fin&&t[n]&&t[n].t&&t[n].p){if(t[n].t!==t[n].p)g[n%2]++;n++;
+  if(n<10)fin=g[0]>g[1]+5-Math.floor(n/2)||g[1]>g[0]+5-Math.ceil(n/2);
+  else fin=n%2===0&&g[0]!==g[1]}
+ return{n:n,g:g,fin:fin}}
+function pCara(el,id){var c=(pDatos.caras||{})[id];if(P&&P.prueba&&id===pYo())c=pLocal.cara||c;
+ el.style.backgroundImage=c?'url("'+c+'")':'';el.textContent=c?'':id==='cpu'?'🤖':'🙂'}
+function pPon(el,x,y){el.style.left=x;el.style.top=y}
+function pIds(n){var a=n%2===0?P.a:P.b;return{t:a,p:a===P.a?P.b:P.a}}
+function pNombre(id){return(P.nombres||{})[id]||'Jugador'}
+function pMarcador(g){[P.a,P.b].forEach(function(id,i){$('pM'+i).textContent=pNombre(id)+': '+g[i]})}
+function pPintar(){
+ if(actual!=='pen'||pPausa)return;
+ if(!P){$('pM0').textContent=$('pM1').textContent='';$('pTexto').textContent='No hay tanda';$('pBotones').style.display='none';return}
+ var c=pCalc();
+ if(pVistos>=0&&c.n>pVistos){ // enseña el último disparo
+  var k=c.n-1,d=pTiros()[k],q=pIds(k);pVistos=c.n;pCara($('pPortero'),q.p);pCara($('pTirador'),q.t);
+  pPon($('pPortero'),POS[d.p],'108px');pPon($('pBalon'),POS[d.t],'100px');
+  $('pTexto').textContent=d.t===d.p?'¡PARADÓN de '+pNombre(q.p)+'!':'¡GOOOL de '+pNombre(q.t)+'!';
+  $('pBotones').style.display='none';pMarcador(c.g);
+  pPausa=setTimeout(function(){pPausa=null;pPintar()},2500);return}
+ pVistos=c.n;pMarcador(c.g);
+ var ids=pIds(c.n),e=pTiros()[c.n]||{},yo=pYo(),rol=yo===ids.t?'t':yo===ids.p?'p':null;
+ pCara($('pPortero'),ids.p);pCara($('pTirador'),ids.t);
+ pPon($('pPortero'),'50%','108px');pPon($('pTirador'),'26%','250px');pPon($('pBalon'),'50%','250px');
+ if(c.fin){$('pTit').textContent='Final';$('pTexto').textContent='🏆 Gana '+pNombre(c.g[0]>c.g[1]?P.a:P.b);$('pBotones').style.display='none';return}
+ $('pTit').textContent=c.n<10?'Penalti '+(Math.floor(c.n/2)+1)+' de 5':'Muerte súbita';
+ var puede=rol&&!e[rol];$('pBotones').style.display=puede?'':'none';
+ $('pTexto').textContent=puede?(rol==='t'?'Te toca TIRAR':'Te toca PARAR'):rol?'Esperando a '+pNombre(rol==='t'?ids.p:ids.t)+'…':'Tira '+pNombre(ids.t)+', para '+pNombre(ids.p)}
+function penElegir(lado){if(!P||pPausa)return;var c=pCalc(),ids=pIds(c.n),rol=pYo()===ids.t?'t':'p';if(c.fin)return;
+ if(P.prueba){var e={};e[rol]=lado;e[rol==='t'?'p':'t']=['izq','cen','der'][Math.floor(Math.random()*3)];pLocal.tiros[c.n]=e;pPintar();return}
+ $('pBotones').style.display='none';
+ db.ref('penaltis/tiros/'+P.id+'/'+c.n+'/'+rol).set(lado).catch(function(x){pError(x);pPintar()})}
+function pError(){alert('No se pudo. Publica las reglas nuevas en Firebase')}
+function penCara(i){var f=i.files[0];i.value='';if(!f)return;var img=new Image(),url=URL.createObjectURL(f);
+ img.onload=function(){var c=document.createElement('canvas');c.width=c.height=160;var l=Math.min(img.width,img.height);
+  c.getContext('2d').drawImage(img,(img.width-l)/2,(img.height-l)/2,l,l,0,0,160,160);URL.revokeObjectURL(url);
+  var d=c.toDataURL('image/jpeg',.7);
+  if(P&&P.prueba){pLocal.cara=d;pPintar()}else db.ref('penaltis/caras/'+pYo()).set(d).catch(pError)};
+ img.onerror=function(){alert('No se pudo leer esa foto')};img.src=url}
+function penVer(){clearTimeout(pPausa);pPausa=null;pVistos=-1;ir('pen');$('pTit').textContent='Penaltis';pPintar()}
+function penAbrir(){var ids=Object.keys(gente).filter(function(id){return gente[id].estado==='aceptado'&&id!==pYo()});ids.unshift(pYo());
+ ['pA','pB'].forEach(function(s,i){var sel=$(s),antes=sel.value;sel.textContent='';ids.forEach(function(id){var o=document.createElement('option');o.value=id;
+  o.textContent=id===pYo()?'Yo':(gente[id].nombre||'Jugador')+(gente[id].conectado?'':' (no conectado)');sel.appendChild(o)});
+  sel.value=ids.indexOf(antes)>=0?antes:ids[i]||ids[0]});pestana('vPen')}
+function penEmpezar(){var a=$('pA').value,b=$('pB').value;if(a===b){alert('Elige dos jugadores distintos');return}
+ var n={};[a,b].forEach(function(id){n[id]=(gente[id]||yoDatos||{}).nombre||'Jugador'});
+ db.ref('penaltis/tiros').remove().then(function(){return db.ref('penaltis/partida').set({id:Date.now(),a:a,b:b,nombres:n})}).then(function(){if(a===pYo()||b===pYo())penVer()},pError)}
+function penTerminar(){db.ref('penaltis/partida').remove().catch(pError)}
+function penProbar(){var n={cpu:'Máquina'};n[pYo()]='Tú';pLocal.tiros={};P={prueba:true,id:'x'+Date.now(),a:pYo(),b:'cpu',nombres:n};penVer()}
+function penSalir(){clearTimeout(pPausa);pPausa=null;if(P&&P.prueba){P=pReal;pVistos=-1}ir(pJefe?'jefe':'sala')}
+if(auth)auth.onAuthStateChanged(function(u){if(pRef){pRef.off();pRef=null}P=pReal=null;pDatos={};pJefe=false;clearTimeout(pPausa);pPausa=null;if(!u)return;
+ var est=db.ref('usuarios/'+u.uid+'/estado'),listo=false;gRefs.push(est);
+ est.on('value',function(s){if(s.val()!=='aceptado'||listo)return;listo=true;
+  db.ref('jefe').get().then(function(j){pJefe=j.val()===u.uid;pRef=db.ref('penaltis');
+   pRef.on('value',function(v){pDatos=v.val()||{};var antes=pReal;pReal=pDatos.partida||null;
+    if(P&&P.prueba&&!(pReal&&(pReal.a===u.uid||pReal.b===u.uid)))return;
+    P=pReal;if(P&&(!antes||antes.id!==P.id)){pVistos=-1;if(P.a===u.uid||P.b===u.uid){penVer();return}}pPintar()},function(){})})})});
 </script></body></html>
