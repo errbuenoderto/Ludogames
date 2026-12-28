@@ -65,6 +65,19 @@ body.grande #gartic h2{font-size:22px}
 #chatGrande.on{display:flex}#chatLista{flex:1;overflow-y:auto;background:#fff;border:3px solid var(--tinta);border-radius:14px;padding:10px;overflow-wrap:anywhere}
 #chatGrande .barra button{width:auto;padding:12px}
 #sim{display:none;position:fixed;inset:0;z-index:30;background:var(--fondo);flex-direction:column;gap:14px;padding:30px 20px;justify-content:center}#sim.on{display:flex}
+#chatMini{width:60%;height:112px;font-size:14px}
+body #pen.chateando{max-width:460px;height:100vh;height:100dvh;min-height:0;padding:6px;gap:5px}
+body #pen.chateando .pcab,body #pen.chateando #pBotones,body #pen.chateando #pElegir,body #pen.chateando>button.link{display:none!important}
+body #pen.chateando .marcador{font-size:16px}body #pen.chateando .marcador div{padding:1px}
+body #pen.chateando .campo{flex:0 0 36%;height:auto;min-height:120px}
+body #pen.chateando .pcara{width:48px;height:48px;font-size:26px;border-width:3px}
+body #pen.chateando .balon{font-size:24px}
+body #pen.chateando .carta{padding:2px 6px;font-size:17px;box-shadow:none}
+body #pen.chateando #chatGrande{display:flex;position:static;order:5;flex:1;min-height:0;padding:0;gap:5px;background:none}
+body #pen.chateando #chatLista{min-height:0;padding:6px 10px}
+body #pen.chateando #chatGrande input{padding:7px 12px}
+body #pen.chateando #chatGrande .barra button{padding:8px 12px;font-size:16px}
+body.chat-abierto #act,body.chat-abierto #tam{display:none!important}
 </style></head><body>
 <button id="act" onclick="location.replace('https://errbuenoderto.github.io/Ludogames/index.html?v='+Date.now())">↻ Actualizar</button>
 <button id="tam" onclick="cambiarTam()">⛶ Grande</button>
@@ -104,8 +117,8 @@ body.grande #gartic h2{font-size:22px}
  <button class="link" onclick="gSalir()">Volver</button></section>
 
 <section id="pen"><div class="pcab"><h2 id="pTit">Penaltis</h2><div id="chatMini" onclick="chatAbrir()"></div></div>
- <div id="chatGrande"><button class="sec" onclick="chatCerrar()">Cerrar chat</button><div id="chatLista"></div>
-  <div class="barra"><input id="chatTexto" maxlength="120" placeholder="Escribe un mensaje" onkeydown="if(event.key==='Enter')chatEnviar()"><button onclick="chatEnviar()">Enviar</button></div></div>
+ <div id="chatGrande"><div id="chatLista"></div>
+  <div class="barra"><input id="chatTexto" maxlength="120" placeholder="Escribe un mensaje" onkeydown="if(event.key==='Enter')chatEnviar()"><button onclick="chatEnviar()">Enviar</button><button class="sec" aria-label="Cerrar chat" onclick="chatCerrar()">✕</button></div></div>
  <div class="marcador"><div id="pM0"></div><div id="pM1"></div></div>
  <div class="campo"><div class="porteria"></div><div class="pcara" id="pPortero"></div><div class="pcara" id="pTirador"></div><div class="balon" id="pBalon">⚽</div></div>
  <div class="carta" id="pTexto"></div>
@@ -366,11 +379,13 @@ function pRol(){
  e.textContent=pReal&&(pReal.a===pYo()||pReal.b===pYo())?'⚽ Mi tanda':'👀 Ver penaltis';
  $('pElegir').style.display=soy&&!pCalc().fin?'':'none';
  $('chatMini').style.visibility=P&&(!P.prueba||P.sim)?'':'hidden';
- if(m.length)pLineas($('chatMini'),m.slice(-3));else $('chatMini').textContent=soy?'💬 Chat del público':'💬 Toca para chatear';
+ if(m.length)pLineas($('chatMini'),m.slice(-5));else $('chatMini').textContent=soy?'💬 Chat del público':'💬 Toca para chatear';
  var l=$('chatLista'),abajo=l.scrollHeight-l.scrollTop-l.clientHeight<40;pLineas(l,m);if(abajo)l.scrollTop=l.scrollHeight;
  if(soy||!P||(P.prueba&&!P.sim))chatCerrar()}
-function chatAbrir(){if(!P||(P.prueba&&!P.sim)||pJuego())return;$('chatGrande').classList.add('on');var l=$('chatLista');l.scrollTop=l.scrollHeight}
-function chatCerrar(){$('chatGrande').classList.remove('on')}
+function chatAbrir(){if(!P||(P.prueba&&!P.sim)||pJuego())return;$('chatGrande').classList.add('on');$('pen').classList.add('chateando');document.body.classList.add('chat-abierto');scrollTo(0,0);chatAbajo()}
+function chatAbajo(){var l=$('chatLista');l.scrollTop=l.scrollHeight}
+window.addEventListener('resize',chatAbajo)
+function chatCerrar(){$('chatGrande').classList.remove('on');$('pen').classList.remove('chateando');document.body.classList.remove('chat-abierto')}
 function chatEnviar(){var t=$('chatTexto').value.trim();if(!t||!P||(P.prueba&&!P.sim)||pJuego())return;$('chatTexto').value='';
  if(P.sim){pLocal.chat.push({n:yoDatos.nombre||'Tú',m:t});pRol();return}
  db.ref('penaltis/chat/'+P.id).push({uid:pYo(),n:(yoDatos.nombre||'Jugador').slice(0,14),m:t.slice(0,120)}).catch(function(x){$('chatTexto').value=t;pError(x)})}
