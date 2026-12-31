@@ -1043,7 +1043,7 @@ var BASICOS={
 'Dibujos animados':'Mickey Mouse,Bob Esponja,Homer Simpson,Doraemon,Shin Chan,Pikachu,Goku,Peppa Pig,Bugs Bunny,Tom y Jerry,Scooby-Doo,Mortadelo',
 'Películas y series':'Titanic,El Rey León,Harry Potter,Star Wars,La casa de papel,Aquí no hay quien viva,Stranger Things,Jurassic Park,Shrek,Toy Story,Juego de tronos,Avatar',
 'Videojuegos':'Minecraft,Tetris,Fortnite,Super Mario,Los Sims,Pac-Man,FIFA,Among Us,Zelda,Clash Royale,Sonic,Grand Theft Auto'};
-var trozos=function(w){var v={};return String(w||'').split(/[\n,]+/).map(function(x){return x.trim().slice(0,30)}).filter(function(x){var k=x.toLowerCase();if(!x||v[k])return false;return v[k]=true}).slice(0,200)};
+var trozos=function(w){var v={};return String(w||'').split(/[\n,]+/).map(function(x){return x.trim().slice(0,30)}).filter(function(x){var k=x.toLowerCase();if(!x||v[k])return false;return v[k]=true}).slice(0,250)};
 function elegidas(){var v=$('paquete').value;if(!v)return[];var w=v.indexOf('b:')===0?BASICOS[v.slice(2)]:(paqs[v.slice(2)]||{}).w;return trozos(w).map(function(t){return{t:t}})}
 function pintaSelector(){var s=$('paquete'),antes=s.value;s.textContent='';s.add(new Option('Elige un paquete…',''));
  Object.keys(paqs).forEach(function(k){s.add(new Option(paqs[k].n+' ('+trozos(paqs[k].w).length+')','m:'+k))});
