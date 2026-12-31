@@ -301,12 +301,15 @@ body:has(#carga.on):not([data-lento]) #act{display:none}
 
 <section id="cuarto"><div id="miembros"></div><button class="sec" onclick="verAmigos()">👥 Invitar amigos</button><h2 class="c" id="salaTit"></h2><div class="aviso" id="avisoCuarto"></div>
  <div id="menuCuarto"><h3>Juegos</h3>
-  <div id="cuartoHost"><div class="juegos"><button class="juego" data-j="i" onclick="abrirPanel('vImpostor')">Impostor</button><button class="juego" style="background:var(--verde)" data-j="g" onclick="abrirPanel('vGartic')">Teléfono dibujado</button><button class="juego" style="background:var(--azul)" data-j="p" onclick="penAbrir()">Penaltis</button><div class="juego obra">Historia oculta<span>🚧 EN CONSTRUCCIÓN</span></div></div><h3 class="c">Próximamente</h3><div class="juegos proximos"><div class="juego">🔒 Próximo juego</div><div class="juego">🔒 Próximo juego</div></div></div>
-  <div id="verJuegos"><div id="pElige" style="display:none"><h3 class="c">Penaltis: ¿qué quieres ser?</h3><div class="barra"><button id="pSerJ" onclick="pQuiero('j')">⚽ Jugador</button><button id="pSerE" onclick="pQuiero('e')">👀 Espectador</button></div><p class="c" id="pElAviso" role="status"></p></div><div class="juegos"><button class="juego" data-j="i" onclick="this.classList.toggle('abierto')">Impostor<small>Todos ven el mismo nombre menos uno. Descubrid quién es.</small></button><button class="juego" data-j="g" style="background:var(--verde)" onclick="this.classList.toggle('abierto')">Teléfono dibujado<small>Escribe, dibuja e interpreta por turnos. Mira cómo cambia la frase.</small></button><button class="juego" data-j="p" style="background:var(--azul)" onclick="this.classList.toggle('abierto')">Penaltis<small>Uno tira y otro para. El resto mira y comenta.</small></button><div class="juego obra">Historia oculta<span>🚧 EN CONSTRUCCIÓN</span></div></div><h3 class="c">Próximamente</h3><div class="juegos proximos"><div class="juego">🔒 Próximo juego</div><div class="juego">🔒 Próximo juego</div></div><button class="solo-g" style="display:none" onclick="gIr()">Ver partida del teléfono</button><button id="penEntrar" style="display:none" onclick="penVer()"></button></div>
+  <div id="cuartoHost"><div class="juegos"><button class="juego" data-j="i" onclick="abrirPanel('vImpostor')">Impostor</button><button class="juego" style="background:var(--verde)" data-j="g" onclick="abrirPanel('vGartic')">Teléfono dibujado</button><button class="juego" style="background:var(--azul)" data-j="p" onclick="penAbrir()">Penaltis</button><button class="juego" data-j="h" onclick="abrirPanel('vHist')">Historia oculta</button></div><h3 class="c">Próximamente</h3><div class="juegos proximos"><div class="juego">🔒 Próximo juego</div><div class="juego">🔒 Próximo juego</div></div></div>
+  <div id="verJuegos"><div id="pElige" style="display:none"><h3 class="c">Penaltis: ¿qué quieres ser?</h3><div class="barra"><button id="pSerJ" onclick="pQuiero('j')">⚽ Jugador</button><button id="pSerE" onclick="pQuiero('e')">👀 Espectador</button></div><p class="c" id="pElAviso" role="status"></p></div><div class="juegos"><button class="juego" data-j="i" onclick="this.classList.toggle('abierto')">Impostor<small>Todos ven el mismo nombre menos uno. Descubrid quién es.</small></button><button class="juego" data-j="g" style="background:var(--verde)" onclick="this.classList.toggle('abierto')">Teléfono dibujado<small>Escribe, dibuja e interpreta por turnos. Mira cómo cambia la frase.</small></button><button class="juego" data-j="p" style="background:var(--azul)" onclick="this.classList.toggle('abierto')">Penaltis<small>Uno tira y otro para. El resto mira y comenta.</small></button><button class="juego" data-j="h" onclick="this.classList.toggle('abierto')">Historia oculta<small>Cada uno continúa la historia viendo solo lo último que se escribió.</small></button></div><h3 class="c">Próximamente</h3><div class="juegos proximos"><div class="juego">🔒 Próximo juego</div><div class="juego">🔒 Próximo juego</div></div><button class="solo-g" style="display:none" onclick="gIr()">Ver partida del teléfono</button><button id="penEntrar" style="display:none" onclick="penVer()"></button></div>
   <div class="carta" id="cartaSala" onclick="if(carta)impAbrir()"></div></div>
  <div class="v" id="vGartic"><h2>Teléfono dibujado</h2>
   <label>Segundos para escribir<input id="gSeg" type="number" min="15" max="600" value="45"></label><label>Segundos para dibujar<input id="gSegD" type="number" min="20" max="600" value="120"></label>
   <label class="check"><input type="checkbox" id="gYo" checked> Yo también juego</label><button onclick="gEmpezar()">Empezar partida</button><button class="sec solo-g" style="display:none" onclick="gIr()">Ver partida</button><button class="sec solo-g" style="display:none" onclick="gTerminar()">Terminar partida</button></div>
+ <div class="v" id="vHist"><h2>Historia oculta</h2>
+  <label>Segundos por turno<input id="hSeg" type="number" min="10" max="600" value="20"></label>
+  <label class="check"><input type="checkbox" id="hYo" checked> Yo también juego</label><button onclick="hEmpezar()">Empezar partida</button><button class="sec solo-g" style="display:none" onclick="gIr()">Ver partida</button><button class="sec solo-g" style="display:none" onclick="gTerminar()">Terminar partida</button></div>
  <div class="v" id="vPen"><h2>Penaltis</h2>
   <input id="pNom" maxlength="30" placeholder="Nombre de la copa"><div class="lista" id="pLista"></div><p class="c" id="pAviso" role="status"></p>
   <button id="pIni" onclick="penEmpezar()">Empezar tanda</button><button class="sec" id="pPrep" onclick="pPreparar()">Nueva elección de roles</button><button class="sec solo-pen" style="display:none" onclick="penVer()">Ver tanda</button><button class="sec solo-pen" style="display:none" onclick="penTerminar()">Terminar tanda</button></div>
@@ -359,7 +362,7 @@ body:has(#carga.on):not([data-lento]) #act{display:none}
   <div class="barra"><input type="color" id="color" value="#1f1a3d"><input type="range" id="grosor" min="2" max="30" value="5"><button class="sec" id="goma" onclick="gGoma()">Goma</button><button class="sec" onclick="gBorrar()">Limpiar</button></div>
   <input type="file" id="gFile" accept="image/*" style="display:none" onchange="gSubir(this)">
   <div class="barra"><button class="sec" onclick="$('gFile').click()">Subir foto</button><button class="sec" onclick="galAbrir(true,'g')">Imagen subida</button><button class="sec" onclick="gTam(1.15)">+</button><button class="sec" onclick="gTam(.87)">−</button><button class="sec" onclick="gContorno()">Contorno</button><button class="sec" onclick="gQuitar()">Quitar</button></div></div></div>
- <button id="gEnviar" onclick="gMandar()">Enviar</button><div class="lista" id="album"></div><button id="gSig" style="display:none" onclick="gSiguiente()">Siguiente</button></section>
+ <button id="gEnviar" onclick="gMandar(true)">Enviar</button><div class="lista" id="album"></div><button id="gSig" style="display:none" onclick="gSiguiente()">Siguiente</button></section>
 
 <section id="pen"><h3 class="c" id="pCopa"></h3><div class="pcab"><h2 id="pTit">Penaltis</h2><div id="chatMini" onclick="chatAbrir()"></div></div>
  <div id="chatGrande"><div id="chatLista"></div>
@@ -391,7 +394,7 @@ body:has(#carga.on):not([data-lento]) #act{display:none}
   <button class="sec" onclick="fCambia(this,'horizontal')">Girar a horizontal</button><button class="sec" onclick="movil('compartir','¡Juega conmigo a LudoGames!')">Compartir texto</button>
   <button class="sec" onclick="movil('guardarImagen',LOGO)">Guardar imagen</button><button class="sec" onclick="movil('compartirImagen',LOGO)">Compartir imagen</button><button class="sec" onclick="fUbi()">Ubicación</button><p class="c" id="fEstado" style="font-weight:700"></p></div>
  <div class="v ver" id="vJuegos"><h2>Juegos</h2><h3>🧪 Simulación (solo tú)</h3><div class="juegos">
-  <button class="juego" onclick="abrirJuego('i')">Impostor</button><button class="juego" style="background:var(--verde)" onclick="abrirJuego('g')">Teléfono dibujado</button><button class="juego" style="background:var(--azul)" onclick="abrirJuego('p')">Penaltis</button><div class="juego obra">Historia oculta<span>🚧 EN CONSTRUCCIÓN</span></div></div><h3 class="c">Próximamente</h3><div class="juegos proximos"><div class="juego">🔒 Próximo juego</div><div class="juego">🔒 Próximo juego</div></div></div>
+  <button class="juego" onclick="abrirJuego('i')">Impostor</button><button class="juego" style="background:var(--verde)" onclick="abrirJuego('g')">Teléfono dibujado</button><button class="juego" style="background:var(--azul)" onclick="abrirJuego('p')">Penaltis</button><button class="juego" onclick="abrirJuego('h')">Historia oculta</button></div><h3 class="c">Próximamente</h3><div class="juegos proximos"><div class="juego">🔒 Próximo juego</div><div class="juego">🔒 Próximo juego</div></div></div>
  
  <div class="v" id="vJugadores"><h2>Jugadores</h2><h3 id="ta">Dentro</h3><div class="lista" id="aceptado"></div></div>
  <div class="v" id="vInformes"><h2>Informes</h2><p class="c" id="jefeInfAviso" role="status"></p><button class="sec infTodos" style="display:none" onclick="borrarInformes()">🗑️ Eliminar todos</button><div class="lista" id="jefeInf"></div></div>
@@ -540,7 +543,7 @@ function recibir(s){var antes=carta,primera=impPrimera;impPrimera=false;carta=s.
  else{mostrar();if(!impAdmin)impCierre=setTimeout(impCerrar,1200)}}
 function pAcabada(){var q=P;P=pReal;var f=pCalc().fin;P=q;return f}
 function estadoSala(){
- if(gReal&&gReal.ronda<gReal.turnos)return'Partida de Teléfono dibujado en marcha';
+ if(gReal&&gReal.ronda<gReal.turnos)return'Partida de '+(gReal.tipo==='h'?'Historia oculta':'Teléfono dibujado')+' en marcha';
  if(pReal&&!pAcabada())return'Tanda de penaltis en marcha';
  if(enRonda)return'Ronda del Impostor en marcha. Entrarás en la siguiente';
  if(pDatos.lobby)return'Elige si juegas o miras los penaltis';
@@ -650,20 +653,20 @@ function gPintar(){
  ['gReloj','gPista','gVer','gTexto','gPinta','gEnviar'].forEach(function(k){ver1(k,false)});
  
  if(i<0){$('gTit').textContent='Partida en marcha';return}
- var c=G.prueba?0:(i-r+N)%N,dibuja=r%2===1;gEnviado=false;$('gTit').textContent='Turno '+(r+1)+' de '+G.turnos;
+ var c=G.prueba?0:(i-r+N)%N,hist=G.tipo==='h',dibuja=!hist&&r%2===1;gEnviado=false;$('gTit').textContent='Turno '+(r+1)+' de '+G.turnos;
  (G.prueba?Promise.resolve({val:function(){return gPru}}):R('gartic/cadenas/'+c).get()).then(function(s){if(gClave!==clave)return;var v=s.val()||{},ant=v[r-1];
   if(v[r]){gEsperar();return}
   ver1('gReloj',true);ver1('gEnviar',true);$('gEnviar').disabled=false;$('gEnviar').textContent=dibuja?'Terminar dibujo':'Enviar';
   if(dibuja){ver1('gPista',true);$('gPista').textContent='Dibuja: '+(ant?ant.t:'lo que quieras');ver1('gPinta',true);dibujar(true);medidas();fotos=[];sel=null;gBorrar();modoG(false);ajustar()}
-  else{ver1('gTexto',true);$('gTexto').value='';ver1('gPista',true);$('gPista').textContent=r?'¿Qué es este dibujo?':'Escribe una frase';
+  else{ver1('gTexto',true);$('gTexto').value='';$('gTexto').maxLength=hist?150:100;ver1('gPista',true);$('gPista').textContent=hist?(!r?'Empieza una historia (1 o 2 frases)':ant&&ant.t!=='(sin texto)'?'Continúa (1 o 2 frases): '+ant.t:'El anterior no escribió nada. Sigue como quieras'):r?'¿Qué es este dibujo?':'Escribe una frase';
    if(ant&&ant.t.indexOf('data:image/')===0){ver1('gVer',true);$('gVer').src=ant.t}}
   var arranca=function(){if(gClave!==clave||gEnviado)return;gViva=clave;
   var fin=Date.now()+(dibuja?G.segD:G.seg)*1000;function tic(){var q=Math.max(0,Math.ceil((fin-Date.now())/1000));$('gReloj').textContent=$('galReloj').textContent='Quedan '+q+' s';if(!q){clearInterval(gT);gMandar()}}
   tic();gT=setInterval(tic,500)};
   if(r===0&&!(G.prueba&&G.id.charAt(0)==='s'))cuenta(arranca);else arranca()},sinG)}
 function gEsperar(){clearInterval(gT);dibujar(false);['gReloj','gPista','gVer','gTexto','gPinta'].forEach(function(k){ver1(k,false)});ver1('gEnviar',true);$('gEnviar').disabled=true;$('gEnviar').textContent='Enviado, espera a los demás'}
-function gMandar(){galCerrar();if(gEnviado||!G)return;gEnviado=true;clearInterval(gT);var N=G.orden.length,r=G.ronda,uid=auth.currentUser.uid,c=(G.orden.indexOf(uid)-r+N)%N;
- var t=r%2?cv.toDataURL('image/jpeg',.55):($('gTexto').value.trim()||'(sin texto)');
+function gMandar(manual){galCerrar();if(gEnviado||!G)return;if(manual&&G.tipo==='h'&&sobranFrases($('gTexto').value)){$('gEnviar').textContent='Máximo 2 frases: acorta y vuelve a enviar';return}gEnviado=true;clearInterval(gT);var N=G.orden.length,r=G.ronda,uid=auth.currentUser.uid,c=(G.orden.indexOf(uid)-r+N)%N;
+ var t=r%2&&G.tipo!=='h'?cv.toDataURL('image/jpeg',.55):($('gTexto').value.trim()||'(sin texto)');
  if(G.prueba){gPru[r]={uid:uid,t:t};G.ronda++;gPintar();return}
  R('gartic/cadenas/'+c+'/'+r).set({uid:uid,t:t}).then(gEsperar,function(e){gEnviado=false;sinG(e)})}
 var aDatos=null,aId='',aCad=-1,aVistos=0;
@@ -680,10 +683,11 @@ function revelar(){clearInterval(gT);dibujar(false);['gReloj','gPista','gVer','g
  ver1('gSig',(gJefe||G.prueba)&&!fin);$('gSig').disabled=false;$('gSig').textContent=p===total?'Terminar':'Siguiente'}
 function nodo(tag,clase,texto){var e=document.createElement(tag);e.className=clase;if(texto)e.textContent=texto;$('album').appendChild(e);return e}
 function pieza(e,r){var caja=nodo('div','revela'),q=document.createElement('p'),t=e?e.t:'(sin respuesta)',img=t.indexOf('data:image/')===0,m=document.createElement(img?'img':'div');
- q.textContent=(e?(G.nombres||{})[e.uid]||'Jugador':'Nadie')+(r%2?' dibujó:':r?' interpretó:':' escribió:');
+ q.textContent=(e?(G.nombres||{})[e.uid]||'Jugador':'Nadie')+(G.tipo==='h'?(r?' siguió:':' empezó:'):r%2?' dibujó:':r?' interpretó:':' escribió:');
  if(img){m.src=t;m.className='dib'}else{m.textContent=t;m.className='carta'}caja.appendChild(q);caja.appendChild(m);
  setTimeout(function(){caja.scrollIntoView({behavior:'smooth',block:'nearest'})},60)}
-function resumen(cad){for(var c=0;c<cad;c++){var v=aDatos[c]||{},ini=v[0]?v[0].t:'(sin respuesta)',u=v[G.turnos-1];
+function resumen(cad){if(G.tipo==='h'){for(var h=0;h<cad;h++){nodo('h3','c','Historia '+(h+1));var x=nodo('div','revela'),d=document.createElement('div');d.className='carta';d.textContent=Array.from({length:G.turnos},function(_,r){var e=(aDatos[h]||{})[r];return e&&e.t!=='(sin texto)'?e.t:''}).filter(Boolean).join(' ')||'(sin texto)';x.appendChild(d)}return}
+ for(var c=0;c<cad;c++){var v=aDatos[c]||{},ini=v[0]?v[0].t:'(sin respuesta)',u=v[G.turnos-1];
  var caja=nodo('div','revela');caja.style.animationDelay=c*.25+'s';
  ['Empezó: '+ini,'Acabó: '+(u?u.t:'(sin respuesta)')+(u?' ('+((G.nombres||{})[u.uid]||'Jugador')+')':'')].forEach(function(t){var d=document.createElement('div');d.className='fila';d.textContent=t;d.style.marginTop='6px';caja.appendChild(d)})}}
 function gSiguiente(){if(!G||!(gJefe||G.prueba))return;var p=(G.paso||0)+1;if(G.prueba){G.paso=p;gPintar();return}
@@ -709,6 +713,13 @@ function gEmpezar(){var yo=auth.currentUser.uid,j=Object.keys(MI).filter(functio
  if($('gYo').checked)j.push(yo);if(j.length<3){alert('Hacen falta al menos 3 jugadores en la sala');return}
  j.sort(function(){return Math.random()-.5});
  R('gartic').set({partida:{id:Date.now(),orden:j,nombres:j.reduce(function(o,id){o[id]=(MI[id]||{}).n||yoDatos.nombre||'Jugador';return o},{}),ronda:0,paso:0,seg:tiempo('gSeg',45),segD:tiempo('gSegD',120),turnos:j.length%2?j.length:j.length-1}}).then(function(){if($('gYo').checked)gIr()},sinG)}
+// Historia oculta: usa las mismas rutas que el Teléfono (partida y cadenas), solo texto
+function sobranFrases(t){var re=/[.!?…]+(?=\s|$)/g;return !!(re.exec(t)&&re.exec(t)&&t.slice(re.lastIndex).trim())}
+function hTiempo(){return Math.min(600,Math.max(10,+$('hSeg').value||20))}
+function hEmpezar(){var yo=auth.currentUser.uid,j=Object.keys(MI).filter(function(id){return id!==yo});
+ if($('hYo').checked)j.push(yo);if(j.length<3){alert('Hacen falta al menos 3 jugadores en la sala');return}
+ j.sort(function(){return Math.random()-.5});var s=hTiempo();
+ R('gartic').set({partida:{id:Date.now(),tipo:'h',orden:j,nombres:j.reduce(function(o,id){o[id]=(MI[id]||{}).n||yoDatos.nombre||'Jugador';return o},{}),ronda:0,paso:0,seg:s,segD:s,turnos:j.length}}).then(function(){if($('hYo').checked)gIr()},sinG)}
 function gTerminar(){R('gartic').remove().catch(sinG)}
 function gProbar(){if(!ES_JEFE)return;var u=auth.currentUser.uid,n={};n[u]='Tú';gPru=[];
  G={prueba:true,id:'p'+Date.now(),orden:[u,u,u],nombres:n,ronda:0,paso:0,turnos:3,seg:tiempo('gSeg',45),segD:tiempo('gSegD',120)};gIr()}
@@ -895,7 +906,7 @@ function crearSala(n,av,fin){var yo=auth.currentUser.uid,k=claveSala(n);
    if(v&&Object.keys(v.miembros||{}).some(function(i){return i!==yo})){av('Tu sala «'+v.nombre+'» sigue abierta con gente dentro. Solo su administrador puede cerrarla');return}
    return db.ref('juego/'+yo).remove().then(function(){var c={};c['salas/'+yo]={nombre:n,clave:k};c['nombresSala/'+k]=yo;return db.ref().update(c)}).then(function(){salas[yo]={nombre:n,clave:k};fin(yo)})})})}
 function marca(k){[].forEach.call(document.querySelectorAll('[data-j]'),function(e){e.classList.toggle('elegido',e.dataset.j===k)})}
-function abrirPanel(id){if(id&&gJefe&&SALA){var k={vImpostor:'i',vGartic:'g',vPen:'p'}[id];marca(k);db.ref('salas/'+SALA+'/sel').set(k).catch(sinPermiso);if(k!=='p')R('penaltis/lobby').remove().catch(sinPermiso)}['vImpostor','vGartic','vPen'].forEach(function(k){$(k).className='v'+(k===id?' ver':'')});ver1('menuCuarto',!id);scrollTo(0,0)}
+function abrirPanel(id){if(id&&gJefe&&SALA){var k={vImpostor:'i',vGartic:'g',vPen:'p',vHist:'h'}[id];marca(k);db.ref('salas/'+SALA+'/sel').set(k).catch(k==='h'?function(){}:sinPermiso);if(k!=='p')R('penaltis/lobby').remove().catch(sinPermiso)}['vImpostor','vGartic','vPen','vHist'].forEach(function(k){$(k).className='v'+(k===id?' ver':'')});ver1('menuCuarto',!id);scrollTo(0,0)}
 var GRACIA=90000,vacias={},desfase=0,miCon=null,tBarre=null,ultPub=0;
 function presencia(s){if(!s.val()||!auth.currentUser)return;var b='presencia/'+auth.currentUser.uid,sello=firebase.database.ServerValue.TIMESTAMP;
  miCon=db.ref(b+'/c').push();miCon.onDisconnect().remove();db.ref(b+'/t').onDisconnect().set(sello);
@@ -962,7 +973,7 @@ var simT=[],simRonda=false;
 function simParar(){simT.forEach(clearInterval);simT=[]}
 function simCerrar(){$('sim').classList.remove('on')}
 function abrirJuego(j){
- $('simTit').textContent='Simulación: '+{i:'Impostor',g:'Teléfono dibujado',p:'Penaltis'}[j];
+ $('simTit').textContent='Simulación: '+{i:'Impostor',g:'Teléfono dibujado',p:'Penaltis',h:'Historia oculta'}[j];
  $('simCarta').style.display='none';$('simCarta').onclick=null;ver1('simNom',j==='p');ver1('simPaqL',j==='i');$('simPaq').innerHTML=$('paquete').innerHTML;$('simPaq').value='';
  $('simJugar').onclick=function(){simEmpezar(j,true)};$('simMirar').onclick=function(){simEmpezar(j,false)};
  $('sim').classList.add('on')}
@@ -971,7 +982,7 @@ function simEmpezar(j,juego){if(!ES_JEFE)return;
  if(j==='i'){if(!$('simPaq').value){alert('Primero elige un paquete de nombres');return}$('paquete').value=$('simPaq').value;palabras=elegidas();var w=palabras.length?palabras[Math.floor(Math.random()*palabras.length)].t:'Nombre de ejemplo';
   if(Math.random()<.34)w='IMPOSTOR';simCerrar();impSim=true;impAdmin=!juego;carta=juego?{texto:w}:null;visible=false;impAbrir();cuenta();return}
  simCerrar();
- if(j==='p')simPenaltis(juego);else simGartic(juego)}
+ if(j==='p')simPenaltis(juego);else if(j==='h')simHistoria(juego);else simGartic(juego)}
 function simPenaltis(juego){
  var yo=pYo(),n={bot1:'Lucía',bot2:'Marcos'};n[yo]='Tú';
  pLocal.tiros={};pLocal.chat=[];
@@ -982,6 +993,10 @@ function simPenaltis(juego){
   pLocal.tiros[c.n]={t:l[Math.floor(Math.random()*3)],p:l[Math.floor(Math.random()*3)]};pPintar()},4000))}
 function simDibujo(){var c=document.createElement('canvas');c.width=c.height=360;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,360,360);
  x.lineWidth=6;x.strokeStyle='#1f1a3d';x.beginPath();x.arc(180,170,90,0,7);x.stroke();x.beginPath();x.arc(150,145,8,0,7);x.arc(210,145,8,0,7);x.fill();x.beginPath();x.arc(180,185,45,.3,2.8);x.stroke();return c.toDataURL('image/jpeg',.6)}
+function simHistoria(juego){var u=auth.currentUser.uid,n={b1:'Lucía',b2:'Marcos',b3:'Sara'},s=hTiempo();n[u]='Tú';
+ gPru=juego?[]:[{uid:'b1',t:'Había una vez un faro que no quería alumbrar.'},{uid:'b2',t:'Una noche, una gaviota fue a pedirle explicaciones.'},{uid:'b3',t:'Desde entonces alumbra solo para ella.'}];
+ G={prueba:true,tipo:'h',id:(juego?'p':'s')+Date.now(),orden:juego?[u,u,u]:['b1','b2','b3'],nombres:n,ronda:0,paso:0,turnos:3,seg:s,segD:s};gIr();
+ if(!juego)simT.push(setInterval(function(){if(G&&G.prueba&&G.ronda<3){G.ronda++;gPintar()}else simParar()},3000))}
 function simGartic(juego){
  if(juego){gProbar();return}
  var n={b1:'Lucía',b2:'Marcos',b3:'Sara'};
@@ -1121,7 +1136,7 @@ $('miembros').addEventListener('click',function(e){var m=e.target.closest('.miem
 // solo lo saca de la sala: la amistad no se toca y puede volver a entrar si quiere
 function expulsar(id){var sid=SALA,c={};if(!sid)return;c['salas/'+sid+'/fuera/'+id]=true;c['salas/'+sid+'/miembros/'+id]=null;
  db.ref().update(c).then(function(){db.ref('juego/'+sid+'/cartas/'+id).remove().catch(function(){})},function(){alert('No se pudo expulsar. Publica las reglas nuevas en Firebase')})}
-var amigos={},invis={},aRefs=[],aListo=false,aDe=null,deAmigos='sala',JUEGOS={i:'Impostor',g:'Teléfono dibujado',p:'Penaltis'};
+var amigos={},invis={},aRefs=[],aListo=false,aDe=null,deAmigos='sala',JUEGOS={i:'Impostor',g:'Teléfono dibujado',p:'Penaltis',h:'Historia oculta'};
 function aOir(ref,fn){ref.on('value',fn,function(){$('avisoAmigos').textContent='Publica las reglas nuevas en Firebase'});aRefs.push(ref)}
 function verAmigos(){deAmigos=actual;aviso('');pintaAmigos();ir('amigos')}
 function pintaAmigos(){if(!auth.currentUser)return;var yo=auth.currentUser.uid,l=$('listaAmigos'),enSala=!!SALA;l.textContent='';
