@@ -1055,7 +1055,7 @@ function pintaPaq(){pintaSelector();$('basicos').textContent=Object.keys(BASICOS
 function falloPaq(){$('avisoPaq').textContent='No se pudo. Revisa las reglas'}
 function cerrarPaq(){editando=enviando=null;$('edPaq').style.display=$('envPaq').style.display='none';$('avisoPaq').textContent=''}
 function editar(k){cerrarPaq();editando=k||null;var p=paqs[k]||{};$('pqNom').value=p.n||'';$('pqW').value=trozos(p.w).join('\n');$('edPaq').style.display='';$('pqNom').focus()}
-function guardarPaq(){var n=$('pqNom').value.trim(),w=trozos($('pqW').value).join('\n');if(!n||!w){$('avisoPaq').textContent='Pon un nombre al paquete y al menos un nombre en la lista';return}
+function guardarPaq(){var n=$('pqNom').value.trim(),w=trozos($('pqW').value).sort(function(a,b){return a.localeCompare(b,'es',{sensitivity:'base',numeric:true})}).join('\n');if(!n||!w){$('avisoPaq').textContent='Pon un nombre al paquete y al menos un nombre en la lista';return}
  var base=db.ref('paquetes/'+auth.currentUser.uid);(editando?base.child(editando).set({n:n,w:w}):base.push({n:n,w:w})).then(cerrarPaq,falloPaq)}
 function prepararEnvio(k){cerrarPaq();enviando=k;$('envTit').textContent='Enviar «'+paqs[k].n+'» a:';var c=$('envQuien');c.textContent='';
  var ids=Object.keys(mis);if(!ids.length)c.textContent='Todavía no tienes amigos. Añádelos desde Configuración → Amigos.';
