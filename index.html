@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>LudoGames</title>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--carta:#fff;--fuente:'Baloo 2',sans-serif;--fondo:#FFF6E5;--tinta:#1F1A3D;--rojo:#EF4444;--azul:#2563EB;--verde:#16A34A;--amarillo:#FACC15}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -31,6 +31,14 @@ button.juego{background:var(--rojo)}
 button.juego.historia{background:#6D28D9;color:#fff}
 div.juego{border:3px dashed #9A93AE;color:#6B6485;align-items:center;font-size:17px}
 .carta{border:3px solid var(--tinta);border-radius:18px;background:var(--amarillo);box-shadow:0 5px 0 var(--tinta);padding:26px 16px;text-align:center;font-size:28px;font-weight:800;overflow-wrap:anywhere}
+/* Resultados de Historia oculta: hojas de cuaderno */
+.hoja{position:relative;color:#1d2f6f;font:500 25px/32px 'Caveat','Segoe Print','Bradley Hand',cursive;text-align:left;overflow-wrap:anywhere;white-space:pre-wrap;padding:32px 18px 32px 58px;border-radius:2px 6px 5px 3px;transform:rotate(-.6deg);box-shadow:0 1px 2px #0003,0 8px 18px -6px #0007,inset 0 0 34px #a8843c2e;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E"),
+ linear-gradient(90deg,transparent 46px,#d9646488 46px 48px,transparent 48px),
+ repeating-linear-gradient(transparent 0 30px,#7fa3cc77 30px 31px,transparent 31px 32px) content-box border-box,
+ #fbf7ea}
+.hoja:before{content:'';position:absolute;left:14px;top:16px;bottom:16px;width:15px;background:radial-gradient(circle at 50% 50%,#0000004d 0 5px,#ffffffb0 6px,transparent 7px) 0 0/15px 32px repeat-y}
+.revela:nth-of-type(even) .hoja{transform:rotate(.6deg)}
 .check{display:flex;gap:10px;align-items:center}.check input{width:24px;height:24px;flex:none}
 .tabs{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 12px 16px;background:var(--carta);border-top:3px solid var(--tinta)}
 .tabs button{font-size:15px;padding:9px 4px;background:var(--carta);color:var(--tinta);box-shadow:none}
@@ -685,9 +693,9 @@ function revelar(){clearInterval(gT);dibujar(false);['gReloj','gPista','gVer','g
 function nodo(tag,clase,texto){var e=document.createElement(tag);e.className=clase;if(texto)e.textContent=texto;$('album').appendChild(e);return e}
 function pieza(e,r){var caja=nodo('div','revela'),q=document.createElement('p'),t=e?e.t:'(sin respuesta)',img=t.indexOf('data:image/')===0,m=document.createElement(img?'img':'div');
  q.textContent=(e?(G.nombres||{})[e.uid]||'Jugador':'Nadie')+(G.tipo==='h'?(r?' siguió:':' empezó:'):r%2?' dibujó:':r?' interpretó:':' escribió:');
- if(img){m.src=t;m.className='dib'}else{m.textContent=t;m.className='carta'}caja.appendChild(q);caja.appendChild(m);
+ if(img){m.src=t;m.className='dib'}else{m.textContent=t;m.className=G.tipo==='h'?'hoja':'carta'}caja.appendChild(q);caja.appendChild(m);
  setTimeout(function(){caja.scrollIntoView({behavior:'smooth',block:'nearest'})},60)}
-function resumen(cad){if(G.tipo==='h'){for(var h=0;h<cad;h++){nodo('h3','c','Historia '+(h+1));var x=nodo('div','revela'),d=document.createElement('div');d.className='carta';d.textContent=Array.from({length:G.turnos},function(_,r){var e=(aDatos[h]||{})[r];return e&&e.t!=='(sin texto)'?e.t:''}).filter(Boolean).join(' ')||'(sin texto)';x.appendChild(d)}return}
+function resumen(cad){if(G.tipo==='h'){for(var h=0;h<cad;h++){nodo('h3','c','Historia '+(h+1));var x=nodo('div','revela'),d=document.createElement('div');d.className='hoja';d.textContent=Array.from({length:G.turnos},function(_,r){var e=(aDatos[h]||{})[r];return e&&e.t!=='(sin texto)'?e.t:''}).filter(Boolean).join(' ')||'(sin texto)';x.appendChild(d)}return}
  for(var c=0;c<cad;c++){var v=aDatos[c]||{},ini=v[0]?v[0].t:'(sin respuesta)',u=v[G.turnos-1];
  var caja=nodo('div','revela');caja.style.animationDelay=c*.25+'s';
  ['Empezó: '+ini,'Acabó: '+(u?u.t:'(sin respuesta)')+(u?' ('+((G.nombres||{})[u.uid]||'Jugador')+')':'')].forEach(function(t){var d=document.createElement('div');d.className='fila';d.textContent=t;d.style.marginTop='6px';caja.appendChild(d)})}}
