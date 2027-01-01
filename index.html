@@ -406,8 +406,8 @@ body.grande #pen.chateando{padding-top:calc(var(--sup) + 8px)}
   <input id="pNom" maxlength="30" placeholder="Nombre de la copa"><div class="lista" id="pLista"></div><p class="c" id="pAviso" role="status"></p>
   <button id="pIni" onclick="penEmpezar()">Empezar tanda</button><button class="sec" id="pPrep" onclick="pPreparar()">Nueva elección de roles</button><button class="sec solo-pen" style="display:none" onclick="penVer()">Ver tanda</button><button class="sec solo-pen" style="display:none" onclick="penTerminar()">Terminar tanda</button></div>
  <div class="v" id="vInfil"><h2>El infiltrado</h2>
-  <p class="c">Todos tienen un cargo en el gobierno, pero uno tiene una misión secreta que perjudica al resto. Debéis descubrirlo.</p>
-  <label class="check"><input type="checkbox" id="juegoInf" checked> Yo también juego</label><button onclick="lanzarInf()">Comenzar</button><button class="sec" onclick="terminar()">Terminar ronda</button></div>
+  <p class="c">De 4 a 6 jugadores. Uno es el infiltrado y los demás son ministros. Resolved 3 crisis y, al final, votad quién es el infiltrado.</p>
+  <label class="check"><input type="checkbox" id="juegoInf" checked> Yo también juego</label><button id="infBoton" onclick="infSigue()">Comenzar</button><p class="c" id="infTxt" role="status"></p><button class="sec" onclick="terminar()">Terminar ronda</button></div>
  <div class="v" id="vImpostor"><h2>Impostor</h2>
   <div class="carta" id="cartaJefe" onclick="if(carta){impAdmin=true;impAbrir()}">Sin ronda</div>
   <label class="check"><input type="checkbox" id="juego" checked> Yo también juego</label><label>1. Elige el paquete de nombres<select id="paquete"><option value="">Elige un paquete…</option></select></label><button onclick="lanzar()">Comenzar</button><button class="sec" onclick="terminar()">Terminar ronda</button></div>
@@ -827,25 +827,41 @@ function lanzar(){var yo=auth.currentUser.uid,j=Object.keys(MI).filter(function(
  palabras=elegidas();if(!palabras.length){alert('Primero elige un paquete de nombres');$('paquete').focus();return}
  var w=impPalabra(),imp=j[Math.floor(Math.random()*j.length)],c={};impUlt={w:w,imp:imp,emp:j[Math.floor(Math.random()*j.length)]};
  j.forEach(function(id){c[id]={texto:id===imp?'IMPOSTOR':w}});
- impAdmin=true;carta=null;visible=false;impAbrir();cuenta(impEmpieza);
+ infE=null;infPanel(); impAdmin=true;carta=null;visible=false;impAbrir();cuenta(impEmpieza);
  R('cartas').remove().then(function(){return R('cartas').set(c)}).then(function(){R('ronda').set(true).catch(function(){})}).catch(function(){impCerrar();cuentaFin();sinPermiso()})}
-var INF_CARGOS=['Presidencia','Vicepresidencia','Hacienda','Interior','Defensa','Sanidad','Educación','Justicia','Exteriores','Cultura','Transportes','Portavocía','Agricultura','Turismo','Deportes','Ciencia'];
-var INF_MISIONES=['Consigue que se suban los impuestos','Logra que se recorte el dinero de Sanidad','Convence al grupo de vender un monumento','Haz que se culpe a un inocente de una filtración','Consigue que se prohíban las fiestas','Logra que te den el control del dinero','Convence a todos de quitar las vacaciones','Haz que se apruebe una obra carísima e inútil','Consigue que dos cargos se peleen','Logra que se aplace todo sin decidir nada'];
-function impTexto(t){var a=String(t).split('|');return a[0]==='G'?'Tu cargo: '+a[1]:a[0]==='X'?'Infiltrado en '+a[1]+'. Misión: '+a[2]:t}
-function lanzarInf(){var yo=auth.currentUser.uid,j=Object.keys(MI).filter(function(id){return id!==yo});
+// Cada crisis: título, tres propuestas y la que hunde al gobierno
+var INF_CRISIS=[['Huelga de transportes',['Negociar un acuerdo','Aguantar sin ceder','Prohibir la huelga'],2],
+['Apagón en medio país',['Reparar la red','Echar la culpa a otro país','Cortar la luz por turnos un año'],1],
+['Sequía extrema',['Ahorrar agua','Llenar campos de golf','Construir desaladoras'],1],
+['Filtración de secretos',['Investigar a fondo','Reforzar la seguridad','Borrar todas las pruebas'],2],
+['Las arcas están vacías',['Recortar gastos inútiles','Subir el sueldo a los ministros','Revisar impuestos'],1],
+['Epidemia de gripe',['Campaña de vacunas','Ocultar las cifras','Reforzar los hospitales'],1],
+['Inundaciones',['Enviar ayuda ya','Crear una comisión y esperar','Movilizar al ejército'],1],
+['Protestas en la calle',['Escuchar a la gente','Cortar internet','Convocar una consulta'],1]];
+var infE=null;
+function impTexto(t){var a=String(t).split('|');return a[0]==='G'?'Ronda '+a[1]+': eres ministro':a[0]==='X'?'Ronda '+a[1]+': eres el infiltrado. Sabotaje: que gane «'+a[2]+'»':t}
+function infSaca(n){var l=INF_CRISIS.slice(),r=[];while(r.length<n)r.push(l.splice(Math.floor(Math.random()*l.length),1)[0]);return r}
+function infDice(c,n){return'Ronda '+n+' de 3: '+c[0]+'. '+c[1].map(function(o,i){return'ABC'[i]+') '+o}).join(' · ')}
+function infPanel(){var e=infE&&infE.sala===SALA?infE:null;if(!e)infE=null;
+ $('infTxt').textContent=!e?'':e.n<3?infDice(e.crisis[e.n],e.n+1)+'. Léelo en voz alta: propuestas, debate y votación a mano alzada. Los ministros pueden investigar y acusar.':e.n===3?'Votación final: a la de tres, todos señalan a quien creen que es el infiltrado. Después pulsa Revelar.':'';
+ $('infBoton').textContent=!e?'Comenzar':e.n<2?'Siguiente crisis':e.n===2?'Votación final':'Revelar'}
+function infReparte(){var c={};infE.j.forEach(function(id){var cr=infE.crisis[infE.n];c[id]={texto:id===infE.inf?'X|'+(infE.n+1)+'|'+cr[1][cr[2]]:'G|'+(infE.n+1)}});
+ R('cartas').remove().then(function(){return R('cartas').set(c)}).then(function(){R('ronda').set(true).catch(function(){})}).catch(function(){infE=null;infPanel();sinPermiso()})}
+function infSigue(){if(infE&&infE.sala===SALA){infE.n++;
+  if(infE.n<3){infReparte();infPanel();return}
+  if(infE.n===3){infPanel();return}
+  var quien=impNombre(infE.inf);terminar();$('infTxt').textContent='El infiltrado era '+quien+'. Si la mayoría le señaló, gana el gobierno; si no, gana el infiltrado.';return}
+ var yo=auth.currentUser.uid,j=Object.keys(MI).filter(function(id){return id!==yo});
  if($('juegoInf').checked)j.push(yo);
- if(j.length<3){alert('Hacen falta al menos 3 jugadores en la sala');return}
- var azar=function(l){return l[Math.floor(Math.random()*l.length)]},inf=azar(j),m=azar(INF_MISIONES),libres=INF_CARGOS.slice(),c={};
- j.forEach(function(id){var g=libres.length?libres.splice(Math.floor(Math.random()*libres.length),1)[0]:'Asesoría';c[id]={texto:id===inf?'X|'+g+'|'+m:'G|'+g}});
- impUlt={imp:inf,mision:m,emp:azar(j)};impAdmin=true;carta=null;visible=false;impAbrir();cuenta(impEmpieza);
- R('cartas').remove().then(function(){return R('cartas').set(c)}).then(function(){R('ronda').set(true).catch(function(){})}).catch(function(){impCerrar();cuentaFin();sinPermiso()})}
+ if(j.length<4||j.length>6){alert('El infiltrado es para 4 a 6 jugadores. Ahora hay '+j.length);return}
+ infE={sala:SALA,j:j,inf:j[Math.floor(Math.random()*j.length)],crisis:infSaca(3),n:0};impUlt={gob:true,imp:infE.inf};infReparte();infPanel()}
 // Prueba del jefe: "jugar" enseña tu carta; "mirar" enseña las de todos
-function infProbar(juego){var nom=['Tú','Jugador 2','Jugador 3','Jugador 4','Jugador 5'],libres=INF_CARGOS.slice(),inf=Math.floor(Math.random()*nom.length),m=INF_MISIONES[Math.floor(Math.random()*INF_MISIONES.length)];
- var t=nom.map(function(n,i){var g=libres.splice(Math.floor(Math.random()*libres.length),1)[0];return i===inf?'X|'+g+'|'+m:'G|'+g});
+function infProbar(juego){var nom=['Tú','Jugador 2','Jugador 3','Jugador 4','Jugador 5'],inf=Math.floor(Math.random()*nom.length),cr=infSaca(1)[0];
+ var t=nom.map(function(n,i){return i===inf?'X|1|'+cr[1][cr[2]]:'G|1'});
  if(juego){simCerrar();impSim=true;impAdmin=false;carta={texto:t[0]};visible=false;impAbrir();cuenta();return}
  var c=$('simCarta');c.textContent='';c.style.display='';
- t.forEach(function(x,i){var p=document.createElement('p');p.style.cssText='margin:6px 0;font-size:15px;line-height:1.35';p.textContent=nom[i]+': '+impTexto(x);c.appendChild(p)})}
-function terminar(){impDesvela();R('ronda').remove().catch(function(){});R('cartas').remove().catch(sinPermiso)}
+ [infDice(cr,1)].concat(t.map(function(x,i){return nom[i]+': '+impTexto(x)})).forEach(function(x){var p=document.createElement('p');p.style.cssText='margin:6px 0;font-size:15px;line-height:1.35';p.textContent=x;c.appendChild(p)})}
+function terminar(){impDesvela();infE=null;infPanel();R('ronda').remove().catch(function(){});R('cartas').remove().catch(sinPermiso)}
 function recibir(s){var antes=carta,primera=impPrimera;impPrimera=false;carta=s.val();visible=false;clearTimeout(impCierre);
  if(carta){impAbrir();if(!primera&&!antes&&!$('cuenta').className)cuenta()}
  else{mostrar();if(!impAdmin)impCierre=setTimeout(impCerrar,1200)}}
@@ -866,8 +882,8 @@ function impPinta(){var c=$('impCarta'),hay=!!carta,ve=hay&&visible,a=hay?String
  $('impDorso').textContent=hay?'Toca la carta para ver tu papel. Que no te la vea nadie.':impAdmin?'Ronda en marcha. No tienes carta':'Esperando la siguiente ronda';
  if(ve){c.classList.toggle('impostor',imp);$('impRol').textContent=imp?'Eres el':'La palabra es';$('impPal').textContent=carta.texto;
   $('impPista').textContent=imp?'No sabes la palabra. Escucha, disimula y que no te pillen.':'Todos la tienen menos el impostor. Da pistas sin regalarla.';
-  if(gob){$('impRol').textContent=inf?'Eres el infiltrado en':'Tu cargo';$('impPal').textContent=a[1];
-   $('impPista').textContent=inf?'Misión secreta: '+a[2]+'. Que no te pillen.':'Uno de vosotros sabotea el gobierno. Descúbrelo.'}
+  if(gob){$('impRol').textContent='Ronda '+a[1]+' · Eres';$('impPal').textContent=inf?'Infiltrado':'Ministro';
+   $('impPista').textContent=inf?'Sabotaje: consigue que gane «'+a[2]+'» sin que te descubran.':'Propón, investiga, acusa y vota lo mejor. Hay un infiltrado.'}
   impAjusta();
   if(!antes){FX.s('carta');FX.vibra(30);clearTimeout(impT);impT=setTimeout(function(){if(visible){visible=false;mostrar()}},IMP_SEG*1000)}}
  else if(antes){clearTimeout(impT);FX.s('carta');impT=setTimeout(function(){if(!visible){$('impPal').textContent='';c.classList.remove('impostor')}},650)}
@@ -882,9 +898,9 @@ var impUsadas={},impPaqUsado='',impUlt=null;
 function impPalabra(){var k=$('paquete').value;if(k!==impPaqUsado){impPaqUsado=k;impUsadas={}}var l=palabras.filter(function(p){return !impUsadas[p.t]});if(!l.length){impUsadas={};l=palabras}
  var w=l[Math.floor(Math.random()*l.length)].t;impUsadas[w]=1;return w}
 function impNombre(id){return(MI[id]||{}).n||'un jugador'}
-function impEmpieza(){if(impUlt&&SALA)FX.aviso((impUlt.mision?'Empieza hablando: ':'Empieza dando una pista: ')+impNombre(impUlt.emp))}
+function impEmpieza(){if(impUlt&&SALA)FX.aviso((impUlt.gob?'Empieza hablando: ':'Empieza dando una pista: ')+impNombre(impUlt.emp))}
 // al terminar la ronda, el móvil del admin dice quién era y cuál era la palabra
-function impDesvela(){if(impUlt&&enRonda)FX.aviso(impUlt.mision?'El infiltrado era '+impNombre(impUlt.imp)+'. Su misión: '+impUlt.mision:'El impostor era '+impNombre(impUlt.imp)+'. La palabra: '+impUlt.w);impUlt=null}
+function impDesvela(){if(impUlt&&enRonda)FX.aviso(impUlt.gob?'El infiltrado era '+impNombre(impUlt.imp):'El impostor era '+impNombre(impUlt.imp)+'. La palabra: '+impUlt.w);impUlt=null}
 function mostrar(){impPinta();ver2('.solo-i',!!carta);var t=carta?(visible?impTexto(carta.texto):'Toca para ver tu carta'):'';
  $('cartaSala').textContent=t||estadoSala();ver1('cartaSala',!gJefe||!!carta);$('cartaJefe').textContent=t||'No tienes carta';$('cartaSala').classList.toggle('hay',!!carta);$('cartaJefe').classList.toggle('hay',!!carta)}
 
