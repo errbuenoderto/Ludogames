@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Franpotify</title>
+<style>
+:root{--bg:#101010;--panel:#181818;--panel2:#242424;--green:#1ed760;--muted:#aaa;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+header{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:#080808;position:sticky;top:0;z-index:3}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}.logo span{color:var(--green)}
+.search{width:min(420px,48vw);border:0;border-radius:30px;padding:13px 18px;background:#292929;color:white;font-size:15px;outline:none}
+.layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 70px)}
+aside{background:#080808;padding:24px 16px}.nav{display:block;color:#bbb;text-decoration:none;padding:13px 12px;border-radius:7px;font-weight:bold;cursor:pointer}.nav.active,.nav:hover{color:white;background:#222}
+main{padding:28px 34px 140px;min-width:0}.hero{padding:30px;border-radius:14px;background:linear-gradient(120deg,#315a43,#13251b 75%);display:flex;gap:24px;align-items:center;margin-bottom:28px}
+.cover{width:155px;height:155px;flex:none;border-radius:8px;background:linear-gradient(135deg,#e0c7a2,#6b3c2b 55%,#171717);display:grid;place-items:center;font-size:34px;font-weight:900;color:#171717;box-shadow:0 8px 25px #0008}
+.eyebrow{font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase}.hero h1{font-size:clamp(32px,5vw,54px);margin:8px 0}.hero p{color:#ddd;margin:0 0 18px;max-width:600px;line-height:1.45}
+button{border:0;cursor:pointer;font-weight:bold}.play{background:var(--green);color:#07150b;border-radius:25px;padding:13px 24px;font-size:15px}.play:hover{transform:scale(1.03)}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:28px 0 14px}.section-head h2{margin:0;font-size:23px}.hint{color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.chip{background:#292929;color:#eee;border-radius:20px;padding:9px 15px}.chip.active{background:white;color:#111}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px}.card{background:var(--panel);padding:14px;border-radius:9px;transition:.15s;cursor:pointer;min-width:0}.card:hover{background:#292929}.art{aspect-ratio:1;border-radius:6px;background:linear-gradient(145deg,#59402e,#1d1b1a 70%);display:grid;place-items:center;font-size:30px;font-weight:900;color:#e8d2b4;margin-bottom:12px}.card h3{font-size:15px;margin:0 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card p{font-size:12px;color:var(--muted);margin:0}.song-list{background:#181818;border-radius:10px;overflow:hidden}.song{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid #292929}.song:last-child{border:0}.song:hover{background:#252525}.num{color:#999;font-size:13px;text-align:center}.song-title{font-weight:bold;font-size:14px}.song-sub{font-size:12px;color:#999;margin-top:4px}.song-actions{display:flex;gap:8px;align-items:center}.small{background:#333;color:#fff;border-radius:18px;padding:7px 11px;font-size:12px}.small:hover{background:#444}.player{position:fixed;bottom:0;left:0;right:0;background:#181818;border-top:1px solid #333;padding:12px 22px;z-index:4;display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:16px;align-items:center}.now{font-size:13px;font-weight:bold}.now small{display:block;color:#aaa;font-weight:normal;margin-top:4px}.player-center{text-align:center}.player-center button{background:none;color:white;font-size:20px;margin:0 8px}.player-center .playmini{color:var(--green)}.player-right{text-align:right;color:#aaa;font-size:12px}.embed{width:100%;max-width:700px;aspect-ratio:16/9;border:0;border-radius:10px;background:#000}.empty{color:#aaa;padding:25px;text-align:center}.notice{font-size:12px;color:#999;line-height:1.5;margin-top:18px}
+@media(max-width:700px){.layout{grid-template-columns:1fr}aside{display:flex;gap:6px;padding:8px;position:sticky;top:70px;z-index:2}.nav{padding:10px;font-size:13px}main{padding:18px 14px 150px}.hero{padding:18px;gap:14px}.cover{width:100px;height:100px;font-size:25px}.hero p{font-size:13px}.player{grid-template-columns:1fr auto}.player-center{grid-column:2;grid-row:1}.player-right{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="logo">Fran<span>potify</span></div><input id="search" class="search" placeholder="¿Qué quieres escuchar?" aria-label="Buscar canciones"></header>
+<div class="layout">
+<aside>
+<a class="nav active" data-view="home">⌂ &nbsp; Inicio</a>
+<a class="nav" data-view="grecas">♫ &nbsp; Grecas</a>
+<a class="nav" data-view="favorites">♥ &nbsp; Tus favoritos</a>
+</aside>
+<main id="content"></main>
+</div>
+<div class="player">
+<div class="now" id="now">Elige una canción<small>Franpotify · Música</small></div>
+<div class="player-center"><button id="prev" title="Anterior">⏮</button><button class="playmini" id="toggle" title="Reproducir">▶</button><button id="next" title="Siguiente">⏭</button></div>
+<div class="player-right">La música se reproduce desde fuentes oficiales</div>
+</div>
+<script>
+const tracks = [
+["ES COMO FAK","Single"],["Me flipa","Single"],["Bad Voy","Escrito en la M-30"],["Cindy Nero","Single"],["Qué culpa tiene el lunes de no ser un sábado","Escrito en la M-30"],["Barras Gordo","Single"],["ReLaMiDo","Single"],["Taxi Driver","Single"],["Recalenta'","Single"],["GRECOFERNANDA","Colaboración"],["Florian Wirtz","Single"],["Pregúntale a Siri","Single"],["YETSKI","Single"],["Bugatti","Single"],["D10S","Single"],["De la Sierra","Single"],["Las Vapor","Single"],["Romario","Single"],["Kan Saito","Escrito en la M-30"],["Pornstar","Escrito en la M-30"],["Grecocabra (feat. Israel B)","Escrito en la M-30"],["UltraBakano","Escrito en la M-30"],["Hiccup (feat. Gloosito)","Escrito en la M-30"],["Disney flus (feat. El Bugg)","Escrito en la M-30"],["Vaqueros y mercurial","Escrito en la M-30"],["Magordito","Escrito en la M-30"],["Formidable (feat. Ill Pekeño & Ergo Pro)","Escrito en la M-30"],["Golden Época","Escrito en la M-30"],["Grecabas más cuando eras mola (feat. JCC)","GRECONETA"],["Heredero","GRECONETA"],["Greconeta","GRECONETA"],["Nuket0wn","GRECONETA"],["X5","4NGELITO"],["TOP 1","4NGELITO"],["Mity Mity (feat. JCC)","4NGELITO"],["Sigo en la plaza","4NGELITO"],["Pasen y vean","4NGELITO"],["Me flipa","Single"],["Tímala","15 SEGUNDOS"],["Fua kabrón","15 SEGUNDOS"],["Manolo Bakez","15 SEGUNDOS"],["Un buen jamón","15 SEGUNDOS"],["Un consejo","15 SEGUNDOS"],["Intervención","15 SEGUNDOS"],["TiramiSUUU","Single"],["Palermo","Single"],["En Pompa","Colaboración"],["15 SEGUNDOS","15 SEGUNDOS"],["get money","Single"]
+];
+const albums = [
+["Escrito en la M-30","12 temas · 2025","Kan Saito, Pornstar, Grecocabra…"],
+["4NGELITO","2024","X5, TOP 1, Mity Mity…"],
+["GRECONETA","EP · 2025","Grecabas más cuando eras mola, Heredero…"],
+["15 SEGUNDOS","EP · 2026","Tímala, Fua kabrón, Manolo Bakez…"]
+];
+let view="home", current=0, favorites=JSON.parse(localStorage.getItem("franpotify-favs")||"[]"), query="";
+const content=document.getElementById("content");
+function yt(q){return "https://www.youtube.com/results?search_query="+encodeURIComponent("GRECAS "+q+" oficial");}
+function playTrack(i){current=i;document.getElementById("now").innerHTML=tracks[i][0]+"<small>GRECAS · "+tracks[i][1]+"</small>";document.getElementById("toggle").textContent="▶";window.open(yt(tracks[i][0]),"_blank","noopener");}
+function card(t,i){return `<article class="card" onclick="playTrack(${i})"><div class="art">G.</div><h3>${t[0]}</h3><p>GRECAS · ${t[1]}</p></article>`}
+function song(t,i){return `<div class="song"><div class="num">${i+1}</div><div><div class="song-title">${t[0]}</div><div class="song-sub">GRECAS · ${t[1]}</div></div><div class="song-actions"><button class="small" onclick="playTrack(${i})">▶ Escuchar</button><button class="small" onclick="fav(${i})">${favorites.includes(i)?"♥":"♡"}</button></div></div>`}
+function fav(i){favorites=favorites.includes(i)?favorites.filter(x=>x!==i):[...favorites,i];localStorage.setItem("franpotify-favs",JSON.stringify(favorites));render()}
+function render(){
+ document.querySelectorAll(".nav").forEach(a=>a.classList.toggle("active",a.dataset.view===view));
+ const filtered=tracks.map((t,i)=>({t,i})).filter(x=>(view!=="favorites"||favorites.includes(x.i))&&(`${x.t[0]} ${x.t[1]}`).toLowerCase().includes(query.toLowerCase()));
+ if(view==="home"){
+ content.innerHTML=`<section class="hero"><div class="cover">FP</div><div><div class="eyebrow">Tu música, tu espacio</div><h1>Franpotify</h1><p>Tu reproductor personal. Busca música, descubre artistas y guarda tus temas favoritos.</p><button class="play" onclick="setView('grecas')">Ir a Grecas</button></div></section><div class="section-head"><h2>Artistas destacados</h2><span class="hint">Tu biblioteca</span></div><div class="grid"><article class="card" onclick="setView('grecas')"><div class="art">G.</div><h3>GRECAS</h3><p>Rap español</p></article></div><div class="section-head"><h2>Álbumes de Grecas</h2></div><div class="grid">${albums.map((a,i)=>`<article class="card" onclick="setView('grecas')"><div class="art">G.</div><h3>${a[0]}</h3><p>${a[1]}</p></article>`).join("")}</div>`;
+ } else {
+ let title=view==="grecas"?"GRECAS":"Tus favoritos";
+ content.innerHTML=`<section class="hero"><div class="cover">G.</div><div><div class="eyebrow">Artista</div><h1>${title}</h1><p>${view==="grecas"?"Canciones y colaboraciones de Grecas reunidas en un solo sitio.":"Los temas que has marcado con ♥."}</p><button class="play" onclick="playTrack(${filtered[0]?.i??0})">▶ Reproducir</button></div></section><div class="section-head"><h2>${view==="grecas"?"Todas las canciones":"Tu selección"}</h2><span class="hint">${filtered.length} temas</span></div><div class="song-list">${filtered.length?filtered.map(x=>song(x.t,x.i)).join(""):'<div class="empty">Todavía no hay canciones aquí.</div>'}</div><p class="notice">Al pulsar «Escuchar» se abre una búsqueda de la canción en YouTube para reproducirla desde la publicación disponible. Franpotify no aloja ni distribuye archivos musicales.</p>`;
+ }
+}
+function setView(v){view=v;query="";document.getElementById("search").value="";render()}
+document.querySelectorAll(".nav").forEach(a=>a.addEventListener("click",()=>setView(a.dataset.view)));
+document.getElementById("search").addEventListener("input",e=>{query=e.target.value;if(view==="home")view="grecas";render()});
+document.getElementById("toggle").addEventListener("click",()=>{if(!tracks.length)return;playTrack(current)});
+document.getElementById("prev").addEventListener("click",()=>playTrack((current-1+tracks.length)%tracks.length));
+document.getElementById("next").addEventListener("click",()=>playTrack((current+1)%tracks.length));
+render();
+</script>
+</body></html>
