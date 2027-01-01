@@ -855,12 +855,26 @@ function infSigue(){if(infE&&infE.sala===SALA){infE.n++;
  if($('juegoInf').checked)j.push(yo);
  if(j.length<4||j.length>6){alert('El infiltrado es para 4 a 6 jugadores. Ahora hay '+j.length);return}
  infE={sala:SALA,j:j,inf:j[Math.floor(Math.random()*j.length)],crisis:infSaca(3),n:0};impUlt={gob:true,imp:infE.inf};infReparte();infPanel()}
-// Prueba del jefe: "jugar" enseña tu carta; "mirar" enseña las de todos
-function infProbar(juego){var nom=['Tú','Jugador 2','Jugador 3','Jugador 4','Jugador 5'],inf=Math.floor(Math.random()*nom.length),cr=infSaca(1)[0];
- var t=nom.map(function(n,i){return i===inf?'X|1|'+cr[1][cr[2]]:'G|1'});
- if(juego){simCerrar();impSim=true;impAdmin=false;carta={texto:t[0]};visible=false;impAbrir();cuenta();return}
- var c=$('simCarta');c.textContent='';c.style.display='';
- [infDice(cr,1)].concat(t.map(function(x,i){return nom[i]+': '+impTexto(x)})).forEach(function(x){var p=document.createElement('p');p.style.cssText='margin:6px 0;font-size:15px;line-height:1.35';p.textContent=x;c.appendChild(p)})}
+// Prueba del jefe: partida completa contra jugadores inventados
+function infProbar(juego){var nom=[juego?'Tú':'Jugador 1','Jugador 2','Jugador 3','Jugador 4','Jugador 5'],azar=function(n){return Math.floor(Math.random()*n)},inf=azar(5),cr=infSaca(3),malas=[0,0,0,0,0];
+ var d=$('infSim');if(!d){d=document.createElement('div');d.id='infSim';d.style.cssText='position:fixed;inset:0;z-index:31;overflow:auto;background:var(--fondo);padding:calc(var(--sup,0px) + 24px) 20px calc(var(--inf,0px) + 24px)';document.body.appendChild(d)}
+ d.style.display='';
+ function pinta(titulo,lineas,botones){d.textContent='';d.scrollTop=0;var h=document.createElement('h2');h.className='c';h.textContent=titulo;d.appendChild(h);
+  lineas.forEach(function(x){var q=document.createElement('p');q.className='c';q.textContent=x;d.appendChild(q)});
+  botones.concat([['Salir de la prueba',function(){d.style.display='none'},'link']]).forEach(function(b){var e=document.createElement('button');e.textContent=b[0];e.onclick=b[1];if(b[2])e.className=b[2];e.style.cssText='display:block;width:100%;max-width:460px;margin:10px auto';d.appendChild(e)})}
+ var todas=juego?[]:['El infiltrado es '+nom[inf]];
+ function ronda(n){var c=cr[n],mala=c[1][c[2]];
+  function vota(mio){var v=nom.map(function(x,i){if(juego&&i===0)return mio;if(i===inf)return c[2];if(Math.random()<.15)return c[2];return[0,1,2].filter(function(o){return o!==c[2]})[azar(2)]});
+   var t=[0,0,0];v.forEach(function(o,i){t[o]++;if(o===c[2])malas[i]++});var max=Math.max.apply(null,t),gana=[0,1,2].filter(function(o){return t[o]===max});gana=gana[azar(gana.length)];
+   pinta('Votación '+(n+1),v.map(function(o,i){return nom[i]+' vota: '+c[1][o]}).concat(['Sale: '+c[1][gana]+(gana===c[2]?'. ¡Sabotaje conseguido!':'. El gobierno resiste.')]),[[n<2?'Siguiente crisis':'Votación final',function(){n<2?ronda(n+1):final()}]])}
+  var lineas=todas.concat(juego?[inf===0?'Eres el INFILTRADO. Sabotaje: que gane «'+mala+'»':'Eres MINISTRO. Vota lo mejor y fíjate en los demás.']:['Sabotaje: '+mala],[c[0]]);
+  pinta('Ronda '+(n+1)+' de 3',lineas,juego?c[1].map(function(o,i){return[o,function(){vota(i)}]}):[['Ver la votación',function(){vota()}]])}
+ function final(){
+  function cuenta(mio){var v=nom.map(function(x,i){if(juego&&i===0)return mio;var otros=[0,1,2,3,4].filter(function(k){return k!==i});if(i!==inf){var max=Math.max.apply(null,otros.map(function(k){return malas[k]}));otros=otros.filter(function(k){return malas[k]===max})}return otros[azar(otros.length)]});
+   var n=v.filter(function(k){return k===inf}).length,t=[0,0,0,0,0];v.forEach(function(k){t[k]++});var pillado=t.every(function(x,k){return k===inf||x<n});
+   pinta(pillado?'Gana el gobierno':'Gana el infiltrado',v.map(function(k,i){return nom[i]+' señala a '+nom[k]}).concat(['El infiltrado era: '+nom[inf]]),[['Jugar otra vez',function(){infProbar(juego)}]])}
+  pinta('Votación final',['¿Quién es el infiltrado?'],juego?[1,2,3,4].map(function(k){return[nom[k],function(){cuenta(k)}]}):[['Ver la votación',function(){cuenta()}]])}
+ ronda(0)}
 function terminar(){impDesvela();infE=null;infPanel();R('ronda').remove().catch(function(){});R('cartas').remove().catch(sinPermiso)}
 function recibir(s){var antes=carta,primera=impPrimera;impPrimera=false;carta=s.val();visible=false;clearTimeout(impCierre);
  if(carta){impAbrir();if(!primera&&!antes&&!$('cuenta').className)cuenta()}
