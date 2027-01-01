@@ -283,7 +283,7 @@ body.dibujando #utiles{gap:8px;padding:10px;background:#201838;overflow:auto;max
 #pBotones button{flex:1;min-height:56px;padding:8px 4px;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}#pBotones svg{width:22px;height:22px}
 #chatMini{height:60px;flex:none;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:6px 12px;border-radius:var(--r);background:var(--hueco);box-shadow:inset 0 0 0 var(--b) var(--linea);font-size:13px;line-height:1.35;color:var(--tenue);cursor:pointer}#chatMini:not(:has(div)){flex-direction:row;align-items:center;justify-content:center;text-align:center}
 #chatMini div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}#chatMini b,#chatLista b{color:var(--tinta);font-weight:700}
-#pExtras button{min-height:44px;font-size:14px;padding:8px}#pFinBot button{flex:1}body #pen.chateando #pFinBot{display:none!important}
+#pCaras{display:flex;gap:8px;overflow-x:auto;flex:none;padding:4px}#pCaras button{flex:none;width:52px;height:52px;min-height:0;margin:0;padding:0;border-radius:50%;background:center/cover;border:2px solid transparent}#pCaras button.on{border-color:#fff;box-shadow:0 0 10px #8B3DFF}body #pen.chateando #pCaras{display:none!important}#pExtras button{min-height:44px;font-size:14px;padding:8px}#pFinBot button{flex:1}body #pen.chateando #pFinBot{display:none!important}
 #pTexto[data-reloj]:not([data-reloj=""])::after{content:attr(data-reloj);display:block;margin-top:3px;font:700 13px/1.3 var(--fuente);letter-spacing:0;color:var(--rojo)}
 #chatGrande{z-index:20;gap:8px;padding:12px}#chatGrande.on{display:flex}
 #chatLista{flex:1;overflow-y:auto;background:var(--hueco);border-radius:var(--r);padding:10px 12px;overflow-wrap:anywhere;box-shadow:inset 0 0 0 var(--b) var(--linea);display:flex;flex-direction:column;gap:4px;font-size:15px}#chatLista div{color:var(--tenue)}
@@ -294,7 +294,7 @@ body #pen.chateando .marcador{padding:6px 10px}body #pen.chateando .pAv{width:30
 body #pen.chateando .campo{flex:0 0 34%;height:auto;min-height:130px}body #pen.chateando #pTexto{padding:6px 10px;font-size:16px}body #pen.chateando #pGrito{font-size:36px}
 body #pen.chateando #chatGrande{display:flex;position:static;order:3;flex:1;min-height:0;padding:0;gap:6px;background:none}body #pen.chateando .campo{order:1}body #pen.chateando #pTexto{order:2}
 body.grande #pen{max-width:none;height:100vh;height:100dvh;min-height:0;padding:calc(var(--sup) + 62px) 6px calc(var(--inf) + 8px);gap:6px}
-body.grande #pen .campo{flex:1 1 auto;height:auto;min-height:230px}body.grande #pen #pBotones[style*="none"]{display:flex!important;visibility:hidden}body.grande #pen #pExtras,body.grande #pen #chatMini,body.grande #pen #pCopa{display:none!important}
+body.grande #pen .campo{flex:1 1 auto;height:auto;min-height:230px}body.grande #pen #pBotones[style*="none"]{display:flex!important;visibility:hidden}body.grande #pen #chatMini,body.grande #pen #pCopa{display:none!important}
 body.grande #gartic{max-width:none;padding-left:6px;padding-right:6px;gap:8px}
 body.grande #pen.chateando{padding-top:calc(var(--sup) + 8px)}
 
@@ -464,6 +464,7 @@ body.grande #pen.chateando{padding-top:calc(var(--sup) + 8px)}
  <div class="barra" id="pFinBot" style="display:none"><button id="pOtra" onclick="penOtra()">Nueva tanda</button><button class="sec" onclick="penSalir()">Volver a la sala</button></div>
  <div id="chatMini" onclick="chatAbrir()"></div>
  <input type="file" id="pFile" accept="image/*" style="display:none" onchange="penCara(this)">
+ <div id="pCaras" role="group" aria-label="Elegir mi cara" style="display:none"></div>
  <div class="barra" id="pExtras"><button class="sec" id="pElegir" onclick="$('pFile').click()">Elegir mi cara</button><button class="sec" id="pGal" style="display:none" onclick="galAbrir(true,'p')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ic"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg>Mis imágenes</button></div></section>
 
 <section id="amigos"><h2 class="c" id="tAmigos">Amigos</h2><div class="bloque" id="porIdCaja"><input id="idAmigo" maxlength="8" placeholder="ID de tu amigo" autocomplete="off" autocapitalize="characters"><button onclick="porId()">Enviar solicitud</button></div><p class="c" id="avisoAmigos" role="status"></p><div class="lista" id="listaAmigos"></div></section>
@@ -966,8 +967,8 @@ function imgRuta(j){var u=auth.currentUser.uid;return j==='g'?'imagenes/'+u:'gal
 function huecos(d){var l=[];for(var n=0;n<20;n++)if(!d['i'+n])l.push('i'+n);return l}
 function galError(){$('galAviso').textContent='No se pudo. Publica las reglas nuevas en Firebase'}
 function galAbrir(usar,j){galCerrar();galUsar=usar;galJ=j||'g';$('gal').className='on';$('galTit').textContent='Mis imágenes · '+IMG_JUEGOS[galJ];$('galReloj').textContent='';$('galAviso').textContent='Cargando…';
- galRef=db.ref(imgRuta(galJ));galRef.on('value',function(s){galDatos=s.val()||{};galListo=true;galPinta()},galError)}
-function galCerrar(){if(galRef)galRef.off();galRef=null;galDatos={};galMarcas={};galListo=false;$('galLista').textContent='';$('galMandar').style.display='none';$('galEnvio').style.display='none';$('gal').className=''}
+ galRef=db.ref(imgRuta(galJ));galRef.cb=galRef.on('value',function(s){galDatos=s.val()||{};galListo=true;galPinta()},galError)}
+function galCerrar(){if(galRef)galRef.off('value',galRef.cb);galRef=null;galDatos={};galMarcas={};galListo=false;$('galLista').textContent='';$('galMandar').style.display='none';$('galEnvio').style.display='none';$('gal').className=''}
 function galVolver(){if($('galEnvio').style.display==='flex')galCancelaEnvio();else galCerrar()}
 function galPinta(){var l=$('galLista'),ks=Object.keys(galDatos);l.textContent='';
  $('galAviso').textContent=ks.length?ks.length+' de 20 guardadas. '+(galUsar?'Toca una para usarla':'Toca las que quieras enviar'):'Todavía no tienes imágenes guardadas';
@@ -975,6 +976,7 @@ function galPinta(){var l=$('galLista'),ks=Object.keys(galDatos);l.textContent='
  ks.forEach(function(k){var d=document.createElement('div'),im=document.createElement('img'),b=document.createElement('button');d.className='galItem'+(galMarcas[k]?' marcada':'');im.src=galDatos[k];im.alt='Imagen guardada';
   im.onclick=function(){if(galUsar){galElegida(galDatos[k]);return}if(galMarcas[k])delete galMarcas[k];else galMarcas[k]=true;galPinta()};
   d.appendChild(im);
+  if(!galUsar&&galJ==='p'){var q=document.createElement('button');q.textContent='Ponérmela';q.onclick=function(){pUsarImagen(galDatos[k],function(){$('galAviso').textContent='Listo: esta es tu cara en los penaltis'})};d.appendChild(q)}
   var v=document.createElement('button');v.className='link';v.textContent='Ver grande';v.onclick=function(){verImagen(galDatos[k])};d.appendChild(v);
   if(!galUsar){var e=document.createElement('button');e.className='link';e.textContent='Enviar';e.onclick=function(){galMarcas={};galMarcas[k]=true;galPinta();galPrepara()};d.appendChild(e)}
   b.className='link';b.textContent='Borrar';b.onclick=function(){if(confirm('¿Borrar esta imagen?'))galRef.child(k).remove().catch(galError)};
@@ -985,7 +987,27 @@ function galBoton(){var n=Object.keys(galMarcas).length,abierto=$('galEnvio').st
  if(abierto){if(!n)galCancelaEnvio();else $('galEnvTit').textContent='Enviar '+(n===1?'1 imagen':n+' imágenes')+' a:'}}
 function galElegida(src){var j=galJ;galCerrar();
  if(j==='g'){gPon(src);return}
- if(!P)return;if(P.prueba){pLocal.cara=src;pPintar()}else R('penaltis/caras/'+pYo()).set(src).catch(pError)}
+ pUsarImagen(src)}
+// La cara elegida se recuerda en este móvil y se pone sola en cada sala
+var pCaraPuesta='';
+function pClaveCara(){return 'cara_'+auth.currentUser.uid}
+function pPonCara(d){if(P&&P.prueba){pLocal.cara=d;pPintar();return}
+ try{localStorage.setItem(pClaveCara(),d)}catch(e){}
+ if(SALA){pCaraPuesta=SALA+d;R('penaltis/caras/'+pYo()).set(d).catch(pError)}}
+function pCaraSync(){var d='';try{d=localStorage.getItem(pClaveCara())||''}catch(e){}
+ if(!d||!SALA||pCaraPuesta===SALA+d||(pDatos.caras||{})[pYo()]===d)return;pCaraPuesta=SALA+d;R('penaltis/caras/'+pYo()).set(d).catch(function(){})}
+var pTiraRef=null,pTiraUid='',pTiraImgs={},pTiraSel='';
+function pTira(ver){var u=auth.currentUser.uid;
+ if(pTiraUid!==u){if(pTiraRef)pTiraRef.off('value',pTiraRef.cb);pTiraUid=u;pTiraImgs={};pTiraSel='';pTiraRef=db.ref(imgRuta('p'));pTiraRef.cb=pTiraRef.on('value',function(s){pTiraImgs=s.val()||{};pTiraPinta()},function(){})}
+ $('pCaras').style.display=ver&&Object.keys(pTiraImgs).length?'':'none'}
+function pTiraPinta(){var l=$('pCaras');l.textContent='';
+ Object.keys(pTiraImgs).forEach(function(k,n){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Ponerme la imagen '+(n+1));b.style.backgroundImage='url("'+pTiraImgs[k]+'")';b.className=pTiraSel===k?'on':'';
+  b.onclick=function(){pTiraSel=k;pTiraPinta();pUsarImagen(pTiraImgs[k])};l.appendChild(b)});
+ if(P)pRol()}
+function pUsarImagen(src,listo){var img=new Image();
+ img.onload=function(){var c=document.createElement('canvas');c.width=c.height=160;var l=Math.min(img.width,img.height),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,160,160);
+  x.drawImage(img,(img.width-l)/2,(img.height-l)/2,l,l,0,0,160,160);pPonCara(c.toDataURL('image/jpeg',.7));if(listo)listo()};
+ img.onerror=function(){alert('No se pudo leer esa foto')};img.src=src}
 function galPrepara(){var c=$('galQuien'),ids=Object.keys(mis);c.textContent='';
  ids.sort(function(a,b){return perfil(a).n.localeCompare(perfil(b).n)}).forEach(function(id){var l=document.createElement('label'),i=document.createElement('input');l.className='check';i.type='checkbox';i.value=id;l.appendChild(i);l.appendChild(document.createTextNode(perfil(id).n));c.appendChild(l)});
  if(!ids.length)c.textContent='Todavía no tienes amigos. Añádelos desde Configuración → Amigos.';
@@ -1168,6 +1190,7 @@ function pRol(){
  var e=$('penEntrar');e.style.display=pReal?'':'none';
  e.textContent=pReal&&(pReal.a===pYo()||pReal.b===pYo())?'Mi tanda':'Ver penaltis';
  $('pElegir').style.display=$('pGal').style.display=soy&&!pFinVisto()?'':'none';
+ pTira(soy&&!pFinVisto());
  $('chatMini').style.visibility=P&&(!P.prueba||P.sim)?'':'hidden';
  if(m.length)pLineas($('chatMini'),m.slice(-5));else $('chatMini').textContent=soy?'Chat del público':'Toca para chatear';
  var l=$('chatLista'),abajo=l.scrollHeight-l.scrollTop-l.clientHeight<40;pLineas(l,m);if(abajo)l.scrollTop=l.scrollHeight;
@@ -1212,8 +1235,7 @@ function pError(){alert('No se pudo. Publica las reglas nuevas en Firebase')}
 function penCara(i){var f=i.files[0];i.value='';if(!f)return;var img=new Image(),url=URL.createObjectURL(f);
  img.onload=function(){var c=document.createElement('canvas');c.width=c.height=160;var l=Math.min(img.width,img.height);
   c.getContext('2d').drawImage(img,(img.width-l)/2,(img.height-l)/2,l,l,0,0,160,160);URL.revokeObjectURL(url);
-  var d=c.toDataURL('image/jpeg',.7);
-  if(P&&P.prueba){pLocal.cara=d;pPintar()}else R('penaltis/caras/'+pYo()).set(d).catch(pError)};
+  pPonCara(c.toDataURL('image/jpeg',.7))};
  img.onerror=function(){alert('No se pudo leer esa foto')};img.src=url}
 function penVer(){pContada='';clearTimeout(pPausa);pPausa=null;pVistos=-1;chatCerrar();ir('pen');$('pTit').textContent='Penaltis';pPintar()}
 // Antes de la tanda, cada uno elige: dos puestos de jugador (j1, j2) y espectadores (e)
@@ -1250,7 +1272,7 @@ function penEmpezar(){var L=pDatos.lobby,yo=pYo();if(!gJefe||!L)return;
 function penTerminar(){R('penaltis/partida').remove().then(pPreparar,pError)}
 function penProbar(){if(!ES_JEFE)return;var n={cpu:'Máquina'};n[pYo()]='Tú';pLocal.tiros={};P={prueba:true,copa:copaNom(),id:'x'+Date.now(),a:pYo(),b:'cpu',nombres:n};penVer()}
 function penSalir(){simParar();clearTimeout(pPausa);pPausa=null;if(P&&P.prueba){P=pReal;pVistos=-1}ir(volverDe());pRol()}
-function pSala(v){var u=auth.currentUser.uid;pDatos=v.val()||{};pLobby();var antes=pReal;pReal=pDatos.partida||null;mostrar();
+function pSala(v){var u=auth.currentUser.uid;pDatos=v.val()||{};pCaraSync();pLobby();var antes=pReal;pReal=pDatos.partida||null;mostrar();
  if(P&&P.prueba&&!(pReal&&(pReal.a===u||pReal.b===u)))return;
  P=pReal;if(P&&(!antes||antes.id!==P.id)){pVistos=-1;if(P.a===u||P.b===u||((pDatos.lobby||{}).e||{})[u]){penVer();pLobby();return}}pPintar()}
 
