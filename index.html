@@ -389,7 +389,7 @@ body.grande #pen.chateando{padding-top:calc(var(--sup) + 8px)}
 
 <section id="cuarto"><div id="miembros"></div><button class="sec" id="bInvitar" onclick="verAmigos()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ic"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14.5c2.1.7 3.5 2.6 3.5 5.5"/></svg>Invitar amigos</button><h2 class="c" id="salaTit"></h2><div class="aviso" id="avisoCuarto"></div>
  <div id="menuCuarto"><h3>Juegos</h3>
-  <div id="cuartoHost"><div class="juegos"><button class="juego" data-arte="i" data-j="i" onclick="abrirPanel('vImpostor')">Impostor</button><button class="juego" data-arte="g" data-j="g" onclick="abrirPanel('vGartic')">Teléfono dibujado</button><button class="juego" data-arte="p" data-j="p" onclick="penAbrir()">Penaltis</button><button class="juego" data-arte="h" data-j="h" onclick="abrirPanel('vHist')">Historia oculta</button></div><h3 class="c">Próximamente</h3><div class="juegos proximos"><div class="juego">Próximo juego</div><div class="juego">Próximo juego</div></div></div>
+  <div id="cuartoHost"><div class="juegos"><button class="juego" data-arte="i" data-j="i" onclick="abrirPanel('vImpostor')">Impostor</button><button class="juego" data-arte="i" style="filter:hue-rotate(220deg)" onclick="abrirPanel('vInfil')">El infiltrado</button><button class="juego" data-arte="g" data-j="g" onclick="abrirPanel('vGartic')">Teléfono dibujado</button><button class="juego" data-arte="p" data-j="p" onclick="penAbrir()">Penaltis</button><button class="juego" data-arte="h" data-j="h" onclick="abrirPanel('vHist')">Historia oculta</button></div><h3 class="c">Próximamente</h3><div class="juegos proximos"><div class="juego">Próximo juego</div><div class="juego">Próximo juego</div></div></div>
   <div id="verJuegos"><div id="pElige" style="display:none"><h3 class="c">Penaltis: ¿qué quieres ser?</h3><div class="barra"><button id="pSerJ" onclick="pQuiero('j')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ic"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l4 3-1.5 4.5h-5L8 10.5z"/></svg>Jugador</button><button id="pSerE" onclick="pQuiero('e')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ic"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg>Espectador</button></div><p class="c" id="pElAviso" role="status"></p></div><div class="juegos"><button class="juego" data-arte="i" data-j="i" onclick="verJuego(this,'i')">Impostor<small>Todos ven el mismo nombre menos uno. Descubrid quién es.</small></button><button class="juego" data-arte="g" data-j="g" onclick="verJuego(this,'g')">Teléfono dibujado<small>Escribe, dibuja e interpreta por turnos. Mira cómo cambia la frase.</small></button><button class="juego" data-arte="p" data-j="p" onclick="verJuego(this,'p')">Penaltis<small>Uno tira y otro para. El resto mira y comenta.</small></button><button class="juego" data-arte="h" data-j="h" onclick="verJuego(this,'h')">Historia oculta<small>Cada uno continúa la historia viendo solo lo último que se escribió.</small></button></div><h3 class="c">Próximamente</h3><div class="juegos proximos"><div class="juego">Próximo juego</div><div class="juego">Próximo juego</div></div><button class="solo-g" style="display:none" onclick="gIr()">Ver partida del teléfono</button><button id="penEntrar" style="display:none" onclick="penVer()"></button></div>
   <div class="carta" id="cartaSala" onclick="if(carta)impAbrir()"></div></div>
  <div class="v" id="vGartic"><h2>Teléfono dibujado</h2>
@@ -401,6 +401,9 @@ body.grande #pen.chateando{padding-top:calc(var(--sup) + 8px)}
  <div class="v" id="vPen"><h2>Penaltis</h2>
   <input id="pNom" maxlength="30" placeholder="Nombre de la copa"><div class="lista" id="pLista"></div><p class="c" id="pAviso" role="status"></p>
   <button id="pIni" onclick="penEmpezar()">Empezar tanda</button><button class="sec" id="pPrep" onclick="pPreparar()">Nueva elección de roles</button><button class="sec solo-pen" style="display:none" onclick="penVer()">Ver tanda</button><button class="sec solo-pen" style="display:none" onclick="penTerminar()">Terminar tanda</button></div>
+ <div class="v" id="vInfil"><h2>El infiltrado</h2>
+  <p class="c">Todos tienen un cargo en el gobierno, pero uno tiene una misión secreta que perjudica al resto. Debéis descubrirlo.</p>
+  <label class="check"><input type="checkbox" id="juegoInf" checked> Yo también juego</label><button onclick="lanzarInf()">Comenzar</button><button class="sec" onclick="terminar()">Terminar ronda</button></div>
  <div class="v" id="vImpostor"><h2>Impostor</h2>
   <div class="carta" id="cartaJefe" onclick="if(carta){impAdmin=true;impAbrir()}">Sin ronda</div>
   <label class="check"><input type="checkbox" id="juego" checked> Yo también juego</label><label>1. Elige el paquete de nombres<select id="paquete"><option value="">Elige un paquete…</option></select></label><button onclick="lanzar()">Comenzar</button><button class="sec" onclick="terminar()">Terminar ronda</button></div>
@@ -822,6 +825,16 @@ function lanzar(){var yo=auth.currentUser.uid,j=Object.keys(MI).filter(function(
  j.forEach(function(id){c[id]={texto:id===imp?'IMPOSTOR':w}});
  impAdmin=true;carta=null;visible=false;impAbrir();cuenta(impEmpieza);
  R('cartas').remove().then(function(){return R('cartas').set(c)}).then(function(){R('ronda').set(true).catch(function(){})}).catch(function(){impCerrar();cuentaFin();sinPermiso()})}
+var INF_CARGOS=['Presidencia','Vicepresidencia','Hacienda','Interior','Defensa','Sanidad','Educación','Justicia','Exteriores','Cultura','Transportes','Portavocía','Agricultura','Turismo','Deportes','Ciencia'];
+var INF_MISIONES=['Consigue que se suban los impuestos','Logra que se recorte el dinero de Sanidad','Convence al grupo de vender un monumento','Haz que se culpe a un inocente de una filtración','Consigue que se prohíban las fiestas','Logra que te den el control del dinero','Convence a todos de quitar las vacaciones','Haz que se apruebe una obra carísima e inútil','Consigue que dos cargos se peleen','Logra que se aplace todo sin decidir nada'];
+function impTexto(t){var a=String(t).split('|');return a[0]==='G'?'Tu cargo: '+a[1]:a[0]==='X'?'Infiltrado en '+a[1]+'. Misión: '+a[2]:t}
+function lanzarInf(){var yo=auth.currentUser.uid,j=Object.keys(MI).filter(function(id){return id!==yo});
+ if($('juegoInf').checked)j.push(yo);
+ if(j.length<3){alert('Hacen falta al menos 3 jugadores en la sala');return}
+ var azar=function(l){return l[Math.floor(Math.random()*l.length)]},inf=azar(j),m=azar(INF_MISIONES),libres=INF_CARGOS.slice(),c={};
+ j.forEach(function(id){var g=libres.length?libres.splice(Math.floor(Math.random()*libres.length),1)[0]:'Asesoría';c[id]={texto:id===inf?'X|'+g+'|'+m:'G|'+g}});
+ impUlt={imp:inf,mision:m,emp:azar(j)};impAdmin=true;carta=null;visible=false;impAbrir();cuenta(impEmpieza);
+ R('cartas').remove().then(function(){return R('cartas').set(c)}).then(function(){R('ronda').set(true).catch(function(){})}).catch(function(){impCerrar();cuentaFin();sinPermiso()})}
 function terminar(){impDesvela();R('ronda').remove().catch(function(){});R('cartas').remove().catch(sinPermiso)}
 function recibir(s){var antes=carta,primera=impPrimera;impPrimera=false;carta=s.val();visible=false;clearTimeout(impCierre);
  if(carta){impAbrir();if(!primera&&!antes&&!$('cuenta').className)cuenta()}
@@ -830,7 +843,7 @@ function pAcabada(){var q=P;P=pReal;var f=pCalc().fin;P=q;return f}
 function estadoSala(){
  if(gReal&&gReal.ronda<gReal.turnos)return'Partida de '+(gReal.tipo==='h'?'Historia oculta':'Teléfono dibujado')+' en marcha';
  if(pReal&&!pAcabada())return'Tanda de penaltis en marcha';
- if(enRonda)return'Ronda del Impostor en marcha. Entrarás en la siguiente';
+ if(enRonda)return'Ronda en marcha. Entrarás en la siguiente';
  if(pDatos.lobby)return'Elige si juegas o miras los penaltis';
  if(gReal)return'La partida ha terminado. Puedes ver los resultados';
  if(pReal)return'La tanda ha terminado';
@@ -838,15 +851,17 @@ function estadoSala(){
 function ver(){if(carta){visible=!visible;mostrar()}}
 var impT=null,IMP_SEG=9;
 // La carta se gira al tocarla y se vuelve a ocultar sola a los pocos segundos, para que nadie la vea de reojo
-function impPinta(){var c=$('impCarta'),hay=!!carta,ve=hay&&visible,imp=hay&&carta.texto==='IMPOSTOR',antes=c.classList.contains('vuelta');
+function impPinta(){var c=$('impCarta'),hay=!!carta,ve=hay&&visible,a=hay?String(carta.texto).split('|'):[],inf=a[0]==='X',gob=inf||a[0]==='G',imp=hay&&(inf||carta.texto==='IMPOSTOR'),antes=c.classList.contains('vuelta');
  c.classList.toggle('sin',!hay);c.classList.toggle('vuelta',ve);c.style.setProperty('--oculta',IMP_SEG+'s');
  $('impDorso').textContent=hay?'Toca la carta para ver tu papel. Que no te la vea nadie.':impAdmin?'Ronda en marcha. No tienes carta':'Esperando la siguiente ronda';
  if(ve){c.classList.toggle('impostor',imp);$('impRol').textContent=imp?'Eres el':'La palabra es';$('impPal').textContent=carta.texto;
   $('impPista').textContent=imp?'No sabes la palabra. Escucha, disimula y que no te pillen.':'Todos la tienen menos el impostor. Da pistas sin regalarla.';
+  if(gob){$('impRol').textContent=inf?'Eres el infiltrado en':'Tu cargo';$('impPal').textContent=a[1];
+   $('impPista').textContent=inf?'Misión secreta: '+a[2]+'. Que no te pillen.':'Uno de vosotros sabotea el gobierno. Descúbrelo.'}
   impAjusta();
   if(!antes){FX.s('carta');FX.vibra(30);clearTimeout(impT);impT=setTimeout(function(){if(visible){visible=false;mostrar()}},IMP_SEG*1000)}}
  else if(antes){clearTimeout(impT);FX.s('carta');impT=setTimeout(function(){if(!visible){$('impPal').textContent='';c.classList.remove('impostor')}},650)}
- c.setAttribute('aria-label',ve?(imp?'Eres el impostor':'La palabra es '+carta.texto)+'. Toca para ocultarla':hay?'Carta oculta. Toca para verla':'Sin carta');
+ c.setAttribute('aria-label',ve?(gob?impTexto(carta.texto):imp?'Eres el impostor':'La palabra es '+carta.texto)+'. Toca para ocultarla':hay?'Carta oculta. Toca para verla':'Sin carta');
  ver1('impVer',hay);$('impVer').textContent=visible?'Ocultar':'Mostrar';ver1('impNueva',impAdmin&&!!SALA&&gJefe);$('impFuera').textContent=impAdmin&&SALA&&gJefe?'Terminar ronda':'Salir'}
 // encoge la palabra hasta que cabe entera en la carta, sin partirla
 function impAjusta(){var e=$('impPal'),caja=e.parentNode,t=Math.min(innerWidth,innerHeight)*.17;e.style.setProperty('--tam',t+'px');
@@ -857,10 +872,10 @@ var impUsadas={},impPaqUsado='',impUlt=null;
 function impPalabra(){var k=$('paquete').value;if(k!==impPaqUsado){impPaqUsado=k;impUsadas={}}var l=palabras.filter(function(p){return !impUsadas[p.t]});if(!l.length){impUsadas={};l=palabras}
  var w=l[Math.floor(Math.random()*l.length)].t;impUsadas[w]=1;return w}
 function impNombre(id){return(MI[id]||{}).n||'un jugador'}
-function impEmpieza(){if(impUlt&&SALA)FX.aviso('Empieza dando una pista: '+impNombre(impUlt.emp))}
+function impEmpieza(){if(impUlt&&SALA)FX.aviso((impUlt.mision?'Empieza hablando: ':'Empieza dando una pista: ')+impNombre(impUlt.emp))}
 // al terminar la ronda, el móvil del admin dice quién era y cuál era la palabra
-function impDesvela(){if(impUlt&&enRonda)FX.aviso('El impostor era '+impNombre(impUlt.imp)+'. La palabra: '+impUlt.w);impUlt=null}
-function mostrar(){impPinta();ver2('.solo-i',!!carta);var t=carta?(visible?carta.texto:'Toca para ver tu carta'):'';
+function impDesvela(){if(impUlt&&enRonda)FX.aviso(impUlt.mision?'El infiltrado era '+impNombre(impUlt.imp)+'. Su misión: '+impUlt.mision:'El impostor era '+impNombre(impUlt.imp)+'. La palabra: '+impUlt.w);impUlt=null}
+function mostrar(){impPinta();ver2('.solo-i',!!carta);var t=carta?(visible?impTexto(carta.texto):'Toca para ver tu carta'):'';
  $('cartaSala').textContent=t||estadoSala();ver1('cartaSala',!gJefe||!!carta);$('cartaJefe').textContent=t||'No tienes carta';$('cartaSala').classList.toggle('hay',!!carta);$('cartaJefe').classList.toggle('hay',!!carta)}
 
 if(!window.firebase||!firebase.auth||!firebase.database){$('estadoCarga').textContent='Sin conexión a internet';$('carga').setAttribute('data-error','')}
@@ -1334,7 +1349,7 @@ function crearSala(n,av,fin){var yo=auth.currentUser.uid,k=claveSala(n);
    if(v&&Object.keys(v.miembros||{}).some(function(i){return i!==yo})){av('Tu sala «'+v.nombre+'» sigue abierta con gente dentro. Solo su administrador puede cerrarla');return}
    return db.ref('juego/'+yo).remove().then(function(){var c={};c['salas/'+yo]={nombre:n,clave:k};c['nombresSala/'+k]=yo;return db.ref().update(c)}).then(function(){salas[yo]={nombre:n,clave:k};fin(yo)})})})}
 function marca(k){[].forEach.call(document.querySelectorAll('[data-j]'),function(e){e.classList.toggle('elegido',e.dataset.j===k)})}
-function abrirPanel(id){if(id&&gJefe&&SALA){var k={vImpostor:'i',vGartic:'g',vPen:'p',vHist:'h'}[id];marca(k);db.ref('salas/'+SALA+'/sel').set(k).catch(k==='h'?function(){}:sinPermiso);if(k!=='p')R('penaltis/lobby').remove().catch(sinPermiso)}['vImpostor','vGartic','vPen','vHist'].forEach(function(k){$(k).className='v'+(k===id?' ver':'')});ver1('menuCuarto',!id);scrollTo(0,0)}
+function abrirPanel(id){if(id&&gJefe&&SALA){var k={vInfil:'i',vImpostor:'i',vGartic:'g',vPen:'p',vHist:'h'}[id];marca(k);db.ref('salas/'+SALA+'/sel').set(k).catch(k==='h'?function(){}:sinPermiso);if(k!=='p')R('penaltis/lobby').remove().catch(sinPermiso)}['vInfil','vImpostor','vGartic','vPen','vHist'].forEach(function(k){$(k).className='v'+(k===id?' ver':'')});ver1('menuCuarto',!id);scrollTo(0,0)}
 var GRACIA=90000,vacias={},desfase=0,miCon=null,tBarre=null,ultPub=0;
 function presencia(s){if(!s.val()||!auth.currentUser)return;var b='presencia/'+auth.currentUser.uid,sello=firebase.database.ServerValue.TIMESTAMP;
  miCon=db.ref(b+'/c').push();miCon.onDisconnect().remove();db.ref(b+'/t').onDisconnect().set(sello);
